@@ -30,6 +30,12 @@
 
 <!-- gameplay gif -->
 
+## What's new in v1.4.1 (December 2026)
+
+- **Stability fixes:** `Enter` now activates focused dialog buttons (such as Hint's "Show Path"), rapid restarts/mode switches cancel pending timers safely, region cards no longer lock weekly rotation, bot/demo runs no longer overwrite saved progress, and portal builds hide cross-game links.
+- **Accessibility & polish:** unified high-contrast, vibration and reduced-motion sync with the accessibility panel, close (`✕`) buttons and keyboard focus trapping across all dialogs, larger touch targets, and smoother rendering when tabs are hidden.
+- **My Ledger & Seed Integrity:** My Ledger now shows Easy, Normal, and Hard endless progress together, and Seed Integrity runs incrementally without freezing the UI.
+
 ## What's new in v1.4 (November 2026)
 
 - **My Ledger / Defterim:** the menu shows your last 28 daily results, total stars, three-star days, current streak and endless level, read from the progress already saved on your device.
