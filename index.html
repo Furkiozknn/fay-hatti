@@ -1299,6 +1299,7 @@ html.no-assets #mTitle{padding-right:48px!important}
     <div id="rMilestone" class="badge-banner" style="display:none" role="status" aria-live="polite"></div>
     <p class="res-line" id="rLine"></p>
     <div id="rStreak" class="res-streak"><svg class="fire-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2c-.3 2.2-1.8 4.2-3.2 5.8C7 9.8 6 12 6 14.5a6 6 0 0 0 12 0c0-3.2-1.8-5.8-4-8-.3 2-1.7 3.5-3.5 3.5.8-2.6 1.5-5.3 1.5-8z"/></svg><span id="rStreakText"></span></div>
+    <div class="res-speedrun" id="rRecord" role="status" aria-live="polite"></div>
     <div class="res-speedrun" id="rSpeedrun"></div>
     <div class="share-card-wrap" id="rCardWrap"><canvas id="rCard" class="share-card-cv" width="560" height="420" role="img" tabindex="0" aria-label="Fay Hattı Share Card"></canvas></div>
     <div class="share-prev" id="rShare" role="button" tabindex="0" title="Copy text"></div>
@@ -2298,6 +2299,7 @@ const STR = {
     allMilestonesDone: 'All milestones achieved!',
     biomeKapadokya: 'Cappadocia', biomeKaradeniz: 'Karadeniz', biomeEge: 'Aegean', biomeBozkir: 'Steppe', biomeLabel: 'Region', biomeAuto: 'Automatic', regEge: 'Aegean',
     contrast: 'High contrast', contrastSub: 'Distinguish rivers from roads',
+    recNew: 'New personal best!', recTie: 'Matched your best', recBest: 'Your best: {m} moves', parCombo: 'Par streak ×{n}', parComboBest: 'Best ×{n}', ledParBest: 'Best par streak', ledToday: 'Today', ledTodayVal: '{n} solved · {s}★',
     ledger: 'My Ledger', ledgerSub: 'Last 28 days, stars and journey', ledTitle: 'My Ledger', ledSolved: 'Days solved', ledStars: 'Total stars', ledPerfect: 'Three-star days', ledStreak: 'Current streak', ledEndless: 'Endless journey', ledLevel: 'Level {n}', ledEndlessTiers: 'Easy L{e} · Normal L{n} · Hard L{h}', ledNote: 'Kept only on this device. Gold = more stars; outlined = today.', ledDay: '{d}: {s} star(s)', ledNone: '{d}: not played',
     news: 'What\'s new', newsSub: 'v1.4.1 · December 2026', newsTitle: 'What\'s New in v1.4.1', verLabel: 'v1.4.1 · December 2026', allGames: 'All games ↗',
     n1: 'Stability fixes: Enter key works on hint/dialog buttons, quick restarts and mode switches no longer collide with timers, and region cards no longer freeze weekly rotation.', n2: 'Accessibility & controls: unified high-contrast, vibration and reduced-motion settings, focus trapping and close buttons on all dialogs, and larger touch targets.', n3: 'My Ledger now tracks Easy, Normal and Hard endless levels together; Seed Integrity verification runs smoothly without freezing the screen.', n4: 'Your saved progress is untouched: streaks, stars and settings carry over.',
@@ -2366,6 +2368,7 @@ const STR = {
     allMilestonesDone: 'Tüm aşamalar tamamlandı!',
     biomeKapadokya: 'Kapadokya', biomeKaradeniz: 'Karadeniz', biomeEge: 'Ege', biomeBozkir: 'Bozkır', biomeLabel: 'Bölge', biomeAuto: 'Otomatik', regEge: 'Ege',
     contrast: 'Yüksek kontrast', contrastSub: 'Nehir ve yolları belirginleştir',
+    recNew: 'Yeni kişisel rekor!', recTie: 'Rekoruna eşitledin', recBest: 'Rekorun: {m} hamle', parCombo: 'Par serisi ×{n}', parComboBest: 'En iyi ×{n}', ledParBest: 'En iyi par serisi', ledToday: 'Bugün', ledTodayVal: '{n} çözüldü · {s}★',
     ledger: 'Defterim', ledgerSub: 'Son 28 gün, yıldızlar ve yolculuk', ledTitle: 'Defterim', ledSolved: 'Çözülen gün', ledStars: 'Toplam yıldız', ledPerfect: 'Üç yıldızlı gün', ledStreak: 'Güncel seri', ledEndless: 'Sonsuz yolculuk', ledLevel: '{n}. seviye', ledEndlessTiers: 'Kolay {e}. sv. · Normal {n}. sv. · Zor {h}. sv.', ledNote: 'Yalnızca bu cihazda saklanır. Altın rengi = daha çok yıldız; çerçeveli kutu = bugün.', ledDay: '{d}: {s} yıldız', ledNone: '{d}: oynanmadı',
     news: 'Yenilikler', newsSub: 'v1.4.1 · Aralık 2026', newsTitle: 'v1.4.1 Yenilikleri', verLabel: 'v1.4.1 · Aralık 2026', allGames: 'Tüm oyunlar ↗',
     n1: 'Kararlılık düzeltmeleri: Enter tuşu ipucu/pencere düğmelerinde doğru çalışır, hızlı yeniden başlatma/mod geçişlerinde zamanlayıcı çakışması giderildi ve bölge kartları haftalık rotasyonu kilitlemez.', n2: 'Erişilebilirlik ve kontroller: yüksek kontrast, titreşim ve az hareket ayarları tek kaynağa bağlandı; tüm pencerelere kapatma düğmesi ve odak tuzağı, küçük düğmelere geniş dokunma alanı eklendi.', n3: 'Defterim artık Kolay, Normal ve Zor sonsuz seviyelerini birlikte gösterir; Tohum Doğrulama ekranı dondurmadan kademeli çalışır.', n4: 'Kayıtların aynen korunur: seri, yıldız ve ayarların sıfırlanmaz.',
@@ -2666,6 +2669,8 @@ const sfx = {
     }
   },
   speedrun() { if (!audio()) return; const t0 = AC.currentTime; tone(t0 + 0.35, 784, 0.15, 'sine', 0.14); tone(t0 + 0.48, 1046.5, 0.3, 'sine', 0.18); },
+  // Round 2: personal-best / par-streak chime; pitch climbs a semitone per streak step (max 4)
+  record(n) { if (!audio()) return; const t0 = AC.currentTime; const f = 587.3 * Math.pow(2, Math.min(4, Math.max(0, (n || 0) - 2)) / 12); tone(t0, f, 0.14, 'sine', 0.12); tone(t0 + 0.09, f * 1.5, 0.28, 'sine', 0.14); },
   // Endless Marathon: Hicaz-flavoured victory run on D
   marathon() { if (!audio()) return; const t0 = AC.currentTime; [293.7, 367, 440, 587.3, 734.2].forEach((f, i) => pluck(t0 + i * 0.08, f, 0.18)); tone(t0 + 0.42, 587.3, 0.8, 'sine', 0.12, 880); },
   // Milestone fanfare: grounding drone, ascending Anatolian modal cadence and harmonic chime
@@ -2905,6 +2910,39 @@ function updateStreakHud() {
   const el = $('vStreak'); if (el) el.textContent = txt;
   const hEl = $('hudStreak'); if (hEl) hEl.setAttribute('aria-label', txt);
   const rel = $('rStreakText'); if (rel) rel.textContent = txt;
+}
+// Round 2 (additive, own keys): personal-best moves per puzzle, par streak and today's tally.
+// Keys: pbMoves {mode:seed -> moves}, parStreak, parBest, parLast, today {d,n,s}. Never touches moves, par, stars or puzzle generation.
+const PB_MAX = 300;
+function recordProgress() {
+  if (NOWRITE || !G.pz) return null;
+  const key = G.mode + ':' + G.seed;
+  const rec = { pb: null, isNew: false, tie: false, combo: 0, comboBest: 0 };
+  let pbs = store.get('pbMoves', null);
+  if (!pbs || typeof pbs !== 'object' || Array.isArray(pbs)) pbs = {};
+  const prev = (typeof pbs[key] === 'number' && pbs[key] > 0) ? pbs[key] : null;
+  rec.pb = prev;
+  if (!G.hintUsed) { // hint-assisted solves never set a record
+    if (prev == null || G.moves < prev) {
+      rec.isNew = prev != null; rec.pb = G.moves; pbs[key] = G.moves;
+      const ks = Object.keys(pbs);
+      for (let i = 0; i < ks.length - PB_MAX; i++) delete pbs[ks[i]];
+      store.set('pbMoves', pbs);
+    } else rec.tie = G.moves === prev;
+  }
+  let streak = safeInt(store.get('parStreak', 0), 0, 0, 9999), best = safeInt(store.get('parBest', 0), 0, 0, 9999);
+  if (store.get('parLast', '') !== key) { // replaying the same puzzle cannot farm the streak or the daily tally
+    streak = (!G.hintUsed && G.stars >= 3) ? streak + 1 : 0;
+    store.set('parStreak', streak); store.set('parLast', key);
+    if (streak > best) { best = streak; store.set('parBest', best); }
+    const day = todaySeed();
+    let td = store.get('today', null);
+    if (!td || typeof td !== 'object' || td.d !== day) td = { d: day, n: 0, s: 0 };
+    td.n = safeInt(td.n, 0, 0, 9999) + 1; td.s = safeInt(td.s, 0, 0, 99999) + safeInt(G.stars, 0, 0, 3);
+    store.set('today', td);
+  }
+  rec.combo = streak; rec.comboBest = best;
+  return rec;
 }
 // Gameplay card: par-speedrun (active in endless/level modes, never in daily)
 const isSpeedrunActive = () => G.mode !== 'daily' && (G.mode === 'endless' || G.mode === 'level');
@@ -3508,6 +3546,7 @@ function win() {
       if (G.isUnderParTime) sfx.speedrun();
     }
   }
+  G.rec = recordProgress();
   if (ARENA_OK) {
     try {
       Arena.award('fay-hatti-first-win', t('awFirstWin'));
@@ -6010,6 +6049,10 @@ function renderLedger() {
   addCell(t('ledStars'), d.stars);
   addCell(t('ledPerfect'), d.perfect);
   addCell(t('ledStreak'), checkStreak());
+  const tdy = store.get('today', null);
+  const tdOk = tdy && typeof tdy === 'object' && tdy.d === today;
+  addCell(t('ledParBest'), safeInt(store.get('parBest', 0), 0, 0, 9999));
+  addCell(t('ledToday'), t('ledTodayVal', { n: tdOk ? safeInt(tdy.n, 0, 0, 9999) : 0, s: tdOk ? safeInt(tdy.s, 0, 0, 99999) : 0 }));
   addCell(t('ledEndless'), t('ledEndlessTiers', { e: lvlKolay, n: lvlNormal, h: lvlZor }), true);
   const gridEl = $('ledGrid');
   gridEl.textContent = '';
@@ -6452,6 +6495,21 @@ function showResult() {
   $('rLine').textContent = t('resLine', { m: G.moves, p: G.pz.par }) + (G.hintUsed && G.mode !== 'daily' ? ' · ' + t('hintUsedTag') : '');
   updateStreakHud();
   if (streakIncreased) { triggerStreakPop(); streakIncreased = false; }
+  const rRec = $('rRecord');
+  if (rRec) {
+    const rc = G.rec, pop = RM ? '' : ' streak-pop';
+    let h = '';
+    if (rc) {
+      if (rc.isNew) h += `<span class="pill best${pop}">${t('recNew')}</span>`;
+      else if (rc.tie) h += `<span class="pill">${t('recTie')}</span>`;
+      if (rc.pb != null) h += `<span>${t('recBest', { m: rc.pb })}</span>`;
+      if (rc.combo >= 2) h += `<span class="pill best${pop}">${t('parCombo', { n: rc.combo })}</span>`;
+      if (rc.combo >= 2 && rc.comboBest > rc.combo) h += `<span style="font-size:12px;opacity:.8">${t('parComboBest', { n: rc.comboBest })}</span>`;
+    }
+    rRec.innerHTML = h;
+    rRec.style.display = h ? 'flex' : 'none';
+    if (rc && (rc.isNew || rc.combo >= 2)) sfx.record(rc.combo);
+  }
   const rSp = $('rSpeedrun');
   if (rSp) {
     if (isSpeedrunActive() && G.finalTime != null) {
