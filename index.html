@@ -89,6 +89,7 @@ body.high-contrast .share-card-wrap{border:2px solid #111111;box-shadow:none}
 body.high-contrast .share-prev{border:2px solid #111111;background:#ffffff;color:#111111}
 body.high-contrast .share-prev:hover{background:#f0f0f0}
 body.high-contrast button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+html[data-arena-contrast] body.high-contrast{filter:none}
 #app{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;grid-template-areas:"hud" "quake" "stage" "bar";padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
 #hud{grid-area:hud;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px 4px;max-width:620px;width:100%;margin:0 auto}
 .brand{min-width:0}
@@ -114,6 +115,7 @@ body.high-contrast button:focus-visible{outline:3px solid var(--focus);outline-o
 .stat .par-tag svg{width:11px;height:11px;flex:none}
 .stars{display:flex;gap:2px}
 .stars svg{width:18px;height:18px}
+@media (max-width:400px){#hud{padding:8px 10px 4px;gap:6px}.brand b{font-size:20px}.stats{gap:6px}.stat{min-width:34px}.stat.timer{min-width:44px}.stat b{font-size:19px}}
 #quake{grid-area:quake;display:flex;align-items:center;justify-content:center;gap:8px;min-height:30px;padding:2px 16px;font-size:15px;color:#ffd9cf}
 #quake .dot{width:10px;height:10px;flex:none;border-radius:50%;background:var(--quake);box-shadow:0 0 0 0 rgba(224,85,58,.6);animation:pulse 1.4s infinite}
 #quake.calm{color:var(--ink2)}#quake.calm .dot{background:#6f8f6a;animation:none}
@@ -162,7 +164,7 @@ button:focus:not(:focus-visible){outline:none}
 @media (prefers-reduced-motion:reduce){.ov,.ov.on{transition:none}.panel{transform:none;transition:opacity .12s linear}.btn,.mini button,.panel-close{transition:none;transform:none !important}}
 .panel h1{margin:0;padding-right:40px;font:700 34px/1.05 "Palatino Linotype",Palatino,Georgia,serif;color:#5a2a18}
 .panel h1 small{display:block;font-size:17px;font-weight:400;color:#7a5638;margin-top:2px}
-.panel h2{margin:0 0 6px;font:700 26px/1.1 "Palatino Linotype",Palatino,Georgia,serif;color:#5a2a18;text-align:center}
+.panel h2{margin:0 0 6px;padding:0 36px;font:700 26px/1.1 "Palatino Linotype",Palatino,Georgia,serif;color:#5a2a18;text-align:center}
 .panel .sub{margin:8px 0 14px;color:#5b4a36;font-size:15px}
 .btn{display:block;width:100%;min-height:52px;margin:8px 0;padding:10px 14px;border:0;border-radius:12px;background:var(--terra);color:#fff8ec;font-size:17px;font-weight:700;text-align:left}
 .btn small{display:block;font-weight:400;font-size:14px;opacity:.92}
@@ -210,9 +212,9 @@ ol.help{padding-left:20px;margin:8px 0 12px}ol.help li{margin:6px 0}
 .hint-hud{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(27,40,48,.94);border:1.5px solid var(--gold);color:var(--ink);padding:4px 10px 4px 12px;border-radius:999px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.5);z-index:5;max-width:94%;white-space:nowrap}
 .hint-hud .hh-icon{font-size:14px;line-height:1}
 .hint-hud .hh-txt{font-weight:600;color:var(--gold);overflow:hidden;text-overflow:ellipsis}
-.hh-btn{border:0;border-radius:999px;background:var(--gold);color:#2b2118;font-size:12px;font-weight:700;padding:4px 10px;cursor:pointer;min-height:28px}
+.hh-btn{border:0;border-radius:999px;background:var(--gold);color:#2b2118;font-size:12px;font-weight:700;padding:6px 12px;cursor:pointer;min-height:40px}
 .hh-btn:hover{background:#fcd172}
-.hh-close{border:0;background:transparent;color:var(--ink2);font-size:16px;padding:2px 6px;cursor:pointer;border-radius:50%;line-height:1;min-width:28px;min-height:28px;display:inline-flex;align-items:center;justify-content:center}
+.hh-close{border:0;background:transparent;color:var(--ink2);font-size:16px;padding:4px;cursor:pointer;border-radius:50%;line-height:1;min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
 .hh-close:hover{color:var(--ink)}
 /* Köylüler (villagers): "Sağ mı? / Are they safe?" report after a quake */
 .vill-rep{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:calc(100% - 24px);max-width:400px;box-sizing:border-box;background:var(--paper);color:var(--paper-ink);border-radius:14px;padding:8px 12px 9px;box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 2px #d9c596;z-index:5;font-size:13px;line-height:1.35;display:none}
@@ -220,7 +222,7 @@ ol.help{padding-left:20px;margin:8px 0 12px}ol.help li{margin:6px 0}
 @keyframes villIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 .vill-rep .vr-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
 .vill-rep .vr-head b{font:700 15px/1.2 "Palatino Linotype",Palatino,Georgia,serif;color:#5a2a18}
-.vill-rep .vr-close{border:0;background:transparent;color:#7a5638;font-size:15px;min-width:32px;min-height:32px;border-radius:50%}
+.vill-rep .vr-close{border:0;background:transparent;color:#7a5638;font-size:15px;min-width:44px;min-height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin:-6px -6px -6px 0;cursor:pointer}
 .vill-rep ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
 .vill-rep li{display:flex;gap:6px;align-items:baseline}
 .vill-rep .vr-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#7fb26a;transform:translateY(-1px)}
@@ -469,14 +471,14 @@ body.high-contrast .cp-card-type-badge{background:#111111;color:#ffffff;border:1
 body.high-contrast .cp-card-stamp{background:#0f5132;color:#ffffff;box-shadow:inset 0 0 0 1px #ffffff}
 body.high-contrast .cp-teaser{color:#111111}
 /* stil-3d: the song video's warm clay-diorama look (classic theme; gece, kağıt and high contrast keep their own look) */
-html[data-theme="classic"] body:not(.high-contrast){background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 52%,transparent) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 55%,color-mix(in srgb,var(--bg) 90%,transparent) 100%),url(assets/3d/arka.webp) center 30%/cover no-repeat,var(--bg)}
-html[data-theme="classic"] body:not(.high-contrast) .tb{border:1px solid rgba(255,226,184,.22);background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 82%,#fff) 0%,var(--bg2) 100%);border-radius:14px;box-shadow:0 3px 0 rgba(0,0,0,.28),0 8px 16px rgba(20,10,4,.28),inset 0 1px 0 rgba(255,255,255,.16)}
-html[data-theme="classic"] body:not(.high-contrast) .tb:hover{background:color-mix(in srgb,var(--bg2) 75%,#fff)}
+html[data-theme="classic"] body:not(.high-contrast){background:var(--bg);background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 52%,transparent) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 55%,color-mix(in srgb,var(--bg) 90%,transparent) 100%),url(assets/3d/arka.webp) center 30%/cover no-repeat,var(--bg)}
+html[data-theme="classic"] body:not(.high-contrast) .tb{border:1px solid rgba(255,226,184,.22);background:var(--bg2);background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 82%,#fff) 0%,var(--bg2) 100%);border-radius:14px;box-shadow:0 3px 0 rgba(0,0,0,.28),0 8px 16px rgba(20,10,4,.28),inset 0 1px 0 rgba(255,255,255,.16)}
+html[data-theme="classic"] body:not(.high-contrast) .tb:hover{background:#2c434e;background:color-mix(in srgb,var(--bg2) 75%,#fff)}
 html[data-theme="classic"] body:not(.high-contrast) .tb:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.28),0 4px 10px rgba(20,10,4,.25)}
 html[data-theme="classic"] body:not(.high-contrast) .ov{background:rgba(40,26,16,.72)}
-html[data-theme="classic"] body:not(.high-contrast) .panel{border-radius:22px;background:linear-gradient(180deg,#fff7e8 0%,var(--paper) 46%,color-mix(in srgb,var(--paper) 88%,#c99a5c) 100%);box-shadow:0 22px 50px rgba(30,16,6,.5),0 6px 0 rgba(120,72,30,.35),inset 0 0 0 2px rgba(214,180,120,.9),inset 0 2px 0 rgba(255,255,255,.9)}
-html[data-theme="classic"] body:not(.high-contrast) .btn{border-radius:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--terra) 80%,#ffd2a0) 0%,var(--terra) 100%);box-shadow:0 4px 0 color-mix(in srgb,var(--terra) 60%,#000),0 8px 14px rgba(80,30,10,.22),inset 0 1px 0 rgba(255,255,255,.28)}
-html[data-theme="classic"] body:not(.high-contrast) .btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--terra) 60%,#000),0 3px 8px rgba(80,30,10,.2)}
+html[data-theme="classic"] body:not(.high-contrast) .panel{border-radius:22px;background:var(--paper);background:linear-gradient(180deg,#fff7e8 0%,var(--paper) 46%,color-mix(in srgb,var(--paper) 88%,#c99a5c) 100%);box-shadow:0 22px 50px rgba(30,16,6,.5),0 6px 0 rgba(120,72,30,.35),inset 0 0 0 2px rgba(214,180,120,.9),inset 0 2px 0 rgba(255,255,255,.9)}
+html[data-theme="classic"] body:not(.high-contrast) .btn{border-radius:14px;background:var(--terra);background:linear-gradient(180deg,color-mix(in srgb,var(--terra) 80%,#ffd2a0) 0%,var(--terra) 100%);box-shadow:0 4px 0 #662417,0 8px 14px rgba(80,30,10,.22),inset 0 1px 0 rgba(255,255,255,.28);box-shadow:0 4px 0 color-mix(in srgb,var(--terra) 60%,#000),0 8px 14px rgba(80,30,10,.22),inset 0 1px 0 rgba(255,255,255,.28)}
+html[data-theme="classic"] body:not(.high-contrast) .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #662417,0 3px 8px rgba(80,30,10,.2);box-shadow:0 1px 0 color-mix(in srgb,var(--terra) 60%,#000),0 3px 8px rgba(80,30,10,.2)}
 html[data-theme="classic"] body:not(.high-contrast) .btn.alt{background:linear-gradient(180deg,#f6e6c4 0%,#e6cf9e 100%);box-shadow:0 3px 0 #c09a5c,0 6px 12px rgba(80,40,10,.14),inset 0 1px 0 rgba(255,255,255,.7)}
 html[data-theme="classic"] body:not(.high-contrast) .btn.marathon{background:linear-gradient(180deg,#5c7a3e 0%,#3f5a2a 100%);box-shadow:0 4px 0 #2b3f1c,0 8px 14px rgba(30,40,10,.25),inset 0 1px 0 rgba(255,255,255,.22)}
 html[data-theme="classic"] body:not(.high-contrast) .btn.marathon small{color:#e4f0cf}
@@ -495,6 +497,9 @@ html[data-theme="classic"] body:not(.high-contrast) .tut-title-wrap::before{cont
 html[data-theme="classic"] body:not(.high-contrast) #quake::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:url(assets/3d/har-yuz.webp) center/cover;box-shadow:0 2px 6px rgba(0,0,0,.35),0 0 0 2px rgba(255,240,215,.85)}
 @media (max-width:370px){html[data-theme="classic"] body:not(.high-contrast) .hero3d{height:56px;right:56px}html[data-theme="classic"] body:not(.high-contrast) #mTitle{padding-right:128px}}
 @media (max-width:360px){html[data-theme="classic"] body:not(.high-contrast) .face3d{width:44px;height:44px;margin-top:-22px}}
+html.no-assets body{background:var(--bg)!important}
+html.no-assets .hero3d,html.no-assets .face3d,html.no-assets .tut-title-wrap::before,html.no-assets #quake::before{display:none!important}
+html.no-assets #mTitle{padding-right:48px!important}
 </style>
 <script>/*ARENA-KIT:BEGIN v1.3.2 sha256:ce77e23fab7c*/
 /* ARENA-KIT v1 — shared layer for the 21 Claude Game Arena games.
@@ -1183,7 +1188,7 @@ html[data-theme="classic"] body:not(.high-contrast) #quake::before{content:"";fl
 <div class="ov" id="menu" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="panel">
     <button class="panel-close" id="bMenuClose" aria-label="Close">✕</button>
-    <div class="hero3d" aria-hidden="true"><img src="assets/3d/har.webp" alt=""><img src="assets/3d/cob.webp" alt=""></div>
+    <div class="hero3d" aria-hidden="true"><img data-src="assets/3d/har.webp" alt=""><img data-src="assets/3d/cob.webp" alt=""></div>
     <h1 id="mTitle">Fay Hattı<small>Fault Line</small></h1>
     <p class="sub" id="mSub"></p>
     <button class="btn" id="bDaily"></button>
@@ -1271,6 +1276,7 @@ html[data-theme="classic"] body:not(.high-contrast) #quake::before{content:"";fl
 </div>
 <div class="ov" id="verify" role="dialog" aria-modal="true" aria-labelledby="vfyTitle">
   <div class="panel">
+    <button class="panel-close" id="bVerifyCloseX" aria-label="Close">✕</button>
     <h2 id="vfyTitle"></h2>
     <div id="vfySeal" class="seal-wrap" aria-hidden="true"></div>
     <p class="res-line" id="vfyStatus"></p>
@@ -1293,6 +1299,7 @@ html[data-theme="classic"] body:not(.high-contrast) #quake::before{content:"";fl
     <div id="rMilestone" class="badge-banner" style="display:none" role="status" aria-live="polite"></div>
     <p class="res-line" id="rLine"></p>
     <div id="rStreak" class="res-streak"><svg class="fire-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2c-.3 2.2-1.8 4.2-3.2 5.8C7 9.8 6 12 6 14.5a6 6 0 0 0 12 0c0-3.2-1.8-5.8-4-8-.3 2-1.7 3.5-3.5 3.5.8-2.6 1.5-5.3 1.5-8z"/></svg><span id="rStreakText"></span></div>
+    <div class="res-speedrun" id="rRecord" role="status" aria-live="polite"></div>
     <div class="res-speedrun" id="rSpeedrun"></div>
     <div class="share-card-wrap" id="rCardWrap"><canvas id="rCard" class="share-card-cv" width="560" height="420" role="img" tabindex="0" aria-label="Fay Hattı Share Card"></canvas></div>
     <div class="share-prev" id="rShare" role="button" tabindex="0" title="Copy text"></div>
@@ -1305,6 +1312,7 @@ html[data-theme="classic"] body:not(.high-contrast) #quake::before{content:"";fl
 </div>
 <div class="ov" id="cardPick" role="dialog" aria-modal="true" aria-labelledby="cpTitle">
   <div class="panel cp-panel">
+    <button class="panel-close" id="bCardPickClose" aria-label="Close">✕</button>
     <h2 id="cpTitle" style="margin:0 0 4px"></h2>
     <div class="sub" id="cpSub" style="margin:0 0 14px"></div>
     <div class="cp-cards" id="cpCards"></div>
@@ -1317,6 +1325,7 @@ html[data-theme="classic"] body:not(.high-contrast) #quake::before{content:"";fl
 </div>
 <div class="ov" id="hint" role="dialog" aria-modal="true" aria-labelledby="hiTitle">
   <div class="panel">
+    <button class="panel-close" id="bHintCloseX" aria-label="Close">✕</button>
     <h2 id="hiTitle"></h2>
     <div class="sub" id="hiSub"></div>
     <div id="hiCost" class="hint-cost">
@@ -1831,9 +1840,12 @@ function endlessConfig(level, tier = 'normal') {
 
 // ---------------------------------------------------------------- settings, i18n, saves
 const QS = new URLSearchParams(location.search);
-const NOSAVE = QS.has('nosave'), DEBUG = QS.has('debug'), AUTO = QS.has('auto');
+const NOSAVE = QS.has('nosave'), DEBUG = QS.has('debug'), AUTO = QS.has('auto'), NOASSETS = QS.has('noassets');
 const DEMO = QS.get('demo');
 const BOT = AUTO ? (DEMO === 'b' ? 'b' : 'a') : DEMO == null ? null : DEMO === 'b' ? 'b' : 'a';
+const NOWRITE = NOSAVE || !!BOT || DEMO != null;
+if (NOASSETS) document.documentElement.classList.add('no-assets');
+else document.querySelectorAll('.hero3d img[data-src]').forEach((im) => { im.src = im.dataset.src; });
 const RM_OS = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // arena-kit accessibility panel can also turn reduced motion on (OS preference always wins)
 let RM = RM_OS || !!(window.Arena && Arena.settings && Arena.settings.reducedMotion);
@@ -1843,7 +1855,8 @@ const ARENA_OK = !!window.Arena && !BOT && DEMO == null && !NOSAVE;
 const CANON = 'https://furkiozknn.github.io/fay-hatti/';
 const store = {
   get(k, d) { try { const v = localStorage.getItem('fayhatti.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { if (NOSAVE) return; try { localStorage.setItem('fayhatti.' + k, JSON.stringify(v)); } catch (e) {} },
+  set(k, v) { if (NOWRITE) return; try { localStorage.setItem('fayhatti.' + k, JSON.stringify(v)); } catch (e) {} },
+  remove(k) { if (NOWRITE) return; try { localStorage.removeItem('fayhatti.' + k); } catch (e) {} },
 };
 // Optional board themes: classic (default), gece (night), kagit (paper-cut)
 const THEME_PARAM = (QS.get('theme') || '').toLowerCase();
@@ -1890,7 +1903,7 @@ const CARDS = [
       en: 'Volcanic tuff landscape with fairy chimneys, rock-hewn cisterns, Seljuk caravanserai and cave dwellings.',
       tr: 'Peri bacaları, kaya sarnıcı, Selçuklu kervansarayı ve kaya evleriyle volkanik tüf Kapadokya manzarası.'
     },
-    apply: () => applyBiome('kapadokya'),
+    apply: () => applyBiome('kapadokya', false),
   },
   {
     id: 'region-karadeniz',
@@ -1902,7 +1915,7 @@ const CARDS = [
       en: 'Black Sea mountain landscape with tea sprigs, misty Kaçkar alpine peaks, and serander chalets.',
       tr: 'Çay filizleri, sisli Kaçkar zirveleri ve serander yayla evleriyle Karadeniz bölgesi manzarası.'
     },
-    apply: () => applyBiome('karadeniz'),
+    apply: () => applyBiome('karadeniz', false),
   },
   {
     id: 'region-ege',
@@ -1914,7 +1927,7 @@ const CARDS = [
       en: 'Olive groves, terracotta amphorae, whitewashed stone houses and turquoise waters of the Aegean coast.',
       tr: 'Zeytinlikler, pişmiş toprak amforalar, beyaz badanalı taş evler ve turkuaz sularıyla Ege bölgesi manzarası.'
     },
-    apply: () => applyBiome('ege'),
+    apply: () => applyBiome('ege', false),
   },
   {
     id: 'juice-dust',
@@ -2178,7 +2191,8 @@ function cardIconSvg(id) {
 }
 let currentOfferedCards = null;
 let cardPickPicked = false;
-function showCardPick(cardsToOffer = null) {
+function showCardPick(cardsToOffer = null, force = false) {
+  if (!force && !G.won) return;
   if (BOT || AUTO || DEMO != null || CARDS_PARAM === 'none') {
     showResult();
     return;
@@ -2285,9 +2299,11 @@ const STR = {
     allMilestonesDone: 'All milestones achieved!',
     biomeKapadokya: 'Cappadocia', biomeKaradeniz: 'Karadeniz', biomeEge: 'Aegean', biomeBozkir: 'Steppe', biomeLabel: 'Region', biomeAuto: 'Automatic', regEge: 'Aegean',
     contrast: 'High contrast', contrastSub: 'Distinguish rivers from roads',
-    ledger: 'My Ledger', ledgerSub: 'Last 28 days, stars and journey', ledTitle: 'My Ledger', ledSolved: 'Days solved', ledStars: 'Total stars', ledPerfect: 'Three-star days', ledStreak: 'Current streak', ledEndless: 'Endless journey', ledLevel: 'Level {n}', ledNote: 'Kept only on this device. Gold = more stars; outlined = today.', ledDay: '{d}: {s} star(s)', ledNone: '{d}: not played',
-    news: 'What\'s new', newsSub: 'v1.4 · November 2026', newsTitle: 'What\'s New in v1.4', verLabel: 'v1.4 · November 2026', allGames: 'All games ↗',
-    n1: 'My Ledger: your last 28 daily results and total stars now live in the menu.', n2: 'Link previews and a site icon appear when the game is shared; wrong addresses open a friendly 404 page.', n3: 'A version tag and a link to all games sit at the bottom of the menu.', n4: 'Your saved progress is untouched: streaks, stars and settings carry over.',
+    recNew: 'New personal best!', recTie: 'Matched your best', recBest: 'Your best: {m} moves', parCombo: 'Par streak ×{n}', parComboBest: 'Best ×{n}', ledParBest: 'Best par streak', ledToday: 'Today', ledTodayVal: '{n} solved · {s}★',
+    ledger: 'My Ledger', ledgerSub: 'Last 28 days, stars and journey', ledTitle: 'My Ledger', ledSolved: 'Days solved', ledStars: 'Total stars', ledPerfect: 'Three-star days', ledStreak: 'Current streak', ledEndless: 'Endless journey', ledLevel: 'Level {n}', ledEndlessTiers: 'Easy L{e} · Normal L{n} · Hard L{h}', ledNote: 'Kept only on this device. Gold = more stars; outlined = today.', ledDay: '{d}: {s} star(s)', ledNone: '{d}: not played',
+    news: 'What\'s new', newsSub: 'v1.4.1 · December 2026', newsTitle: 'What\'s New in v1.4.1', verLabel: 'v1.4.1 · December 2026', allGames: 'All games ↗',
+    n1: 'Stability fixes: Enter key works on hint/dialog buttons, quick restarts and mode switches no longer collide with timers, and region cards no longer freeze weekly rotation.', n2: 'Accessibility & controls: unified high-contrast, vibration and reduced-motion settings, focus trapping and close buttons on all dialogs, and larger touch targets.', n3: 'My Ledger now tracks Easy, Normal and Hard endless levels together; Seed Integrity verification runs smoothly without freezing the screen.', n4: 'Your saved progress is untouched: streaks, stars and settings carry over.',
+    genFailed: 'Could not prepare map. Please try again.',
     a11y: 'Accessibility', a11ySub: 'Text size, reduced motion, auto-pause', anotherGame: 'Try another game ↗',
     awFirstWin: 'Fay Hattı: first map solved', awPerfect: 'Fay Hattı: 3 stars', awMilestone: 'Fay Hattı: endless badge',
     tierLabel: 'Endless difficulty', tier_kolay: 'Easy', tier_normal: 'Normal', tier_zor: 'Hard',
@@ -2320,7 +2336,7 @@ const STR = {
     integrity: 'Seed Integrity', freezeTitle: 'Code Freeze & Integrity', freezeSub: 'Seeds verified through Dec 31',
     freezeRange: 'Range: {from} → {to}', freezeStatus: '{ok}/{total} daily seeds verified solvable',
     freezePar: 'Par range: {min}–{max} moves (avg {avg})', freezeSeal: 'CODE FREEZE LOCKED · SEED INTEGRITY VERIFIED',
-    freezeRun: 'Re-verify Seeds', freezeRunning: 'Verifying seeds…',
+    freezeRun: 'Re-verify Seeds', freezeRunning: 'Verifying seeds…', freezeProgress: 'Verifying seeds… ({done}/{total})',
     telemetry: 'Telemetry', events: 'Events',
     tutTitle1: 'Shift the Land', tutBody1: 'Drag any row sideways or column up/down (or tap the arrows). Tiles wrap around the board.',
     tutTitle2: 'Fault Line Quake', tutBody2: 'The red band marks the fault line. After each move you make, that row shifts automatically!',
@@ -2352,9 +2368,11 @@ const STR = {
     allMilestonesDone: 'Tüm aşamalar tamamlandı!',
     biomeKapadokya: 'Kapadokya', biomeKaradeniz: 'Karadeniz', biomeEge: 'Ege', biomeBozkir: 'Bozkır', biomeLabel: 'Bölge', biomeAuto: 'Otomatik', regEge: 'Ege',
     contrast: 'Yüksek kontrast', contrastSub: 'Nehir ve yolları belirginleştir',
-    ledger: 'Defterim', ledgerSub: 'Son 28 gün, yıldızlar ve yolculuk', ledTitle: 'Defterim', ledSolved: 'Çözülen gün', ledStars: 'Toplam yıldız', ledPerfect: 'Üç yıldızlı gün', ledStreak: 'Güncel seri', ledEndless: 'Sonsuz yolculuk', ledLevel: '{n}. seviye', ledNote: 'Yalnızca bu cihazda saklanır. Altın rengi = daha çok yıldız; çerçeveli kutu = bugün.', ledDay: '{d}: {s} yıldız', ledNone: '{d}: oynanmadı',
-    news: 'Yenilikler', newsSub: 'v1.4 · Kasım 2026', newsTitle: 'v1.4 Yenilikleri', verLabel: 'v1.4 · Kasım 2026', allGames: 'Tüm oyunlar ↗',
-    n1: 'Defterim: son 28 günlük sonuçların ve toplam yıldızların artık menüde.', n2: 'Oyun paylaşılınca önizleme kartı ve site simgesi görünür; yanlış adreste Türkçe 404 sayfası açılır.', n3: 'Menünün altında sürüm etiketi ve tüm oyunlara bağlantı var.', n4: 'Kayıtların aynen korunur: seri, yıldız ve ayarların sıfırlanmaz.',
+    recNew: 'Yeni kişisel rekor!', recTie: 'Rekoruna eşitledin', recBest: 'Rekorun: {m} hamle', parCombo: 'Par serisi ×{n}', parComboBest: 'En iyi ×{n}', ledParBest: 'En iyi par serisi', ledToday: 'Bugün', ledTodayVal: '{n} çözüldü · {s}★',
+    ledger: 'Defterim', ledgerSub: 'Son 28 gün, yıldızlar ve yolculuk', ledTitle: 'Defterim', ledSolved: 'Çözülen gün', ledStars: 'Toplam yıldız', ledPerfect: 'Üç yıldızlı gün', ledStreak: 'Güncel seri', ledEndless: 'Sonsuz yolculuk', ledLevel: '{n}. seviye', ledEndlessTiers: 'Kolay {e}. sv. · Normal {n}. sv. · Zor {h}. sv.', ledNote: 'Yalnızca bu cihazda saklanır. Altın rengi = daha çok yıldız; çerçeveli kutu = bugün.', ledDay: '{d}: {s} yıldız', ledNone: '{d}: oynanmadı',
+    news: 'Yenilikler', newsSub: 'v1.4.1 · Aralık 2026', newsTitle: 'v1.4.1 Yenilikleri', verLabel: 'v1.4.1 · Aralık 2026', allGames: 'Tüm oyunlar ↗',
+    n1: 'Kararlılık düzeltmeleri: Enter tuşu ipucu/pencere düğmelerinde doğru çalışır, hızlı yeniden başlatma/mod geçişlerinde zamanlayıcı çakışması giderildi ve bölge kartları haftalık rotasyonu kilitlemez.', n2: 'Erişilebilirlik ve kontroller: yüksek kontrast, titreşim ve az hareket ayarları tek kaynağa bağlandı; tüm pencerelere kapatma düğmesi ve odak tuzağı, küçük düğmelere geniş dokunma alanı eklendi.', n3: 'Defterim artık Kolay, Normal ve Zor sonsuz seviyelerini birlikte gösterir; Tohum Doğrulama ekranı dondurmadan kademeli çalışır.', n4: 'Kayıtların aynen korunur: seri, yıldız ve ayarların sıfırlanmaz.',
+    genFailed: 'Harita hazırlanamadı. Lütfen tekrar dene.',
     a11y: 'Erişilebilirlik', a11ySub: 'Yazı boyutu, az hareket, otomatik duraklatma', anotherGame: 'Başka oyun dene ↗',
     awFirstWin: 'Fay Hattı: ilk harita çözüldü', awPerfect: 'Fay Hattı: 3 yıldız', awMilestone: 'Fay Hattı: sonsuz mod rozeti',
     tierLabel: 'Sonsuz mod zorluğu', tier_kolay: 'Kolay', tier_normal: 'Normal', tier_zor: 'Zor',
@@ -2387,7 +2405,7 @@ const STR = {
     integrity: 'Tohum Doğrulama', freezeTitle: 'Kod Dondurma & Doğrulama', freezeSub: '31 Aralık\'a kadar çözülebilirlik onaylandı',
     freezeRange: 'Aralık: {from} → {to}', freezeStatus: '{ok}/{total} günlük tohum çözülebilir',
     freezePar: 'Hedef hamle: {min}–{max} (ort. {avg})', freezeSeal: 'KOD DONDURULDU · TOHUM GÜVENLİĞİ ONAYLANDI',
-    freezeRun: 'Tohumları Yeniden Test Et', freezeRunning: 'Tohumlar test ediliyor…',
+    freezeRun: 'Tohumları Yeniden Test Et', freezeRunning: 'Tohumlar test ediliyor…', freezeProgress: 'Tohumlar test ediliyor… ({done}/{total})',
     telemetry: 'Telemetri', events: 'Olaylar',
     tutTitle1: 'Karoları Kaydır', tutBody1: 'Bir satırı sağa/sola veya sütunu yukarı/aşağı sürükle (ya da oklara dokun). Karolar kenardan dolanır.',
     tutTitle2: 'Fay Hattı Depremi', tutBody2: 'Kırmızı şerit fay hattıdır. Yaptığın her hamleden sonra o satır kendiliğinden kayar!',
@@ -2403,10 +2421,11 @@ if (!STR[lang]) lang = store.get('lang', '') || (/^tr/i.test(navigator.language 
 if (!STR[lang]) lang = 'en';
 const t = (k, o) => { let s = STR[lang][k] ?? STR.en[k] ?? k; if (o) for (const x in o) s = s.split('{' + x + '}').join(o[x]); return s; };
 let muted = !!store.get('mute', false);
-// High contrast mode (persisted, defaults to OS prefers-contrast)
+// High contrast mode (persisted, defaults to OS prefers-contrast or Arena setting)
 const PC = matchMedia('(prefers-contrast: more)');
+const arenaSeen = { hc: null, vib: null }; // last Arena panel values seen, so only a real panel change overrides saved game settings
 let highContrast = store.get('contrast', null);
-if (highContrast == null) highContrast = PC.matches;
+if (highContrast == null) highContrast = PC.matches || !!(window.Arena && Arena.settings && Arena.settings.highContrast);
 else highContrast = !!highContrast;
 
 function applyContrast() {
@@ -2416,9 +2435,14 @@ function applyContrast() {
   if ($('help').classList.contains('on')) { const r = helpReturn; openHelp(); helpReturn = r; }
   if ($('verify') && $('verify').classList.contains('on') && lastIntegrityReport) updateVerifyUi(lastIntegrityReport);
 }
-function setContrast(v) {
+function setContrast(v, syncArena = true) {
   highContrast = !!v;
   store.set('contrast', highContrast);
+  if (syncArena && window.Arena && Arena.settings && !!Arena.settings.highContrast !== highContrast) {
+    Arena.settings.highContrast = highContrast; arenaSeen.hc = highContrast;
+    document.documentElement.toggleAttribute('data-arena-contrast', highContrast);
+    if (!NOWRITE && Arena._store) Arena._store.set('settings.v1', Arena.settings);
+  }
   applyContrast();
 }
 function toggleContrast() {
@@ -2476,9 +2500,9 @@ function getBiome(mode, seed, level) {
 }
 function applyBiome(b, save = true) {
   biomeOverride = (b === 'kapadokya' || b === 'karadeniz' || b === 'ege' || b === 'bozkir') ? b : null;
-  if (save && !NOSAVE) {
+  if (save && !NOWRITE) {
     if (biomeOverride) store.set('biome', biomeOverride);
-    else try { localStorage.removeItem('fayhatti.biome'); } catch (e) {}
+    else store.remove('biome');
   }
   G.biome = biomeOverride || getBiome(G.mode, G.seed, G.level);
   const isKrd = G.biome === 'karadeniz' && currentTheme === 'classic';
@@ -2645,6 +2669,8 @@ const sfx = {
     }
   },
   speedrun() { if (!audio()) return; const t0 = AC.currentTime; tone(t0 + 0.35, 784, 0.15, 'sine', 0.14); tone(t0 + 0.48, 1046.5, 0.3, 'sine', 0.18); },
+  // Round 2: personal-best / par-streak chime; pitch climbs a semitone per streak step (max 4)
+  record(n) { if (!audio()) return; const t0 = AC.currentTime; const f = 587.3 * Math.pow(2, Math.min(4, Math.max(0, (n || 0) - 2)) / 12); tone(t0, f, 0.14, 'sine', 0.12); tone(t0 + 0.09, f * 1.5, 0.28, 'sine', 0.14); },
   // Endless Marathon: Hicaz-flavoured victory run on D
   marathon() { if (!audio()) return; const t0 = AC.currentTime; [293.7, 367, 440, 587.3, 734.2].forEach((f, i) => pluck(t0 + i * 0.08, f, 0.18)); tone(t0 + 0.42, 587.3, 0.8, 'sine', 0.12, 880); },
   // Milestone fanfare: grounding drone, ascending Anatolian modal cadence and harmonic chime
@@ -2711,7 +2737,8 @@ const sfx = {
 
 // ---------------------------------------------------------------- haptics (Vibration API)
 // Accessible tactile feedback: respects prefers-reduced-motion, bot autoplay, and user toggle
-let haptic = !RM && !!store.get('haptic', true);
+const storedHaptic = store.get('haptic', null);
+let haptic = !RM && (storedHaptic == null ? !(window.Arena && Arena.settings && Arena.settings.vibration === false) : !!storedHaptic);
 function vibe(pattern) {
   if (!haptic || RM || G.bot) return;
   try {
@@ -2720,9 +2747,13 @@ function vibe(pattern) {
     }
   } catch (e) {}
 }
-function setHaptic(v) {
+function setHaptic(v, syncArena = true) {
   haptic = !!v;
   store.set('haptic', haptic);
+  if (syncArena && window.Arena && Arena.settings && !!Arena.settings.vibration !== haptic) {
+    Arena.settings.vibration = haptic; arenaSeen.vib = haptic;
+    if (!NOWRITE && Arena._store) Arena._store.set('settings.v1', Arena.settings);
+  }
   fillMenu();
   if (haptic) vibe(22);
 }
@@ -2880,6 +2911,39 @@ function updateStreakHud() {
   const hEl = $('hudStreak'); if (hEl) hEl.setAttribute('aria-label', txt);
   const rel = $('rStreakText'); if (rel) rel.textContent = txt;
 }
+// Round 2 (additive, own keys): personal-best moves per puzzle, par streak and today's tally.
+// Keys: pbMoves {mode:seed -> moves}, parStreak, parBest, parLast, today {d,n,s}. Never touches moves, par, stars or puzzle generation.
+const PB_MAX = 300;
+function recordProgress() {
+  if (NOWRITE || !G.pz) return null;
+  const key = G.mode + ':' + G.seed;
+  const rec = { pb: null, isNew: false, tie: false, combo: 0, comboBest: 0 };
+  let pbs = store.get('pbMoves', null);
+  if (!pbs || typeof pbs !== 'object' || Array.isArray(pbs)) pbs = {};
+  const prev = (typeof pbs[key] === 'number' && pbs[key] > 0) ? pbs[key] : null;
+  rec.pb = prev;
+  if (!G.hintUsed) { // hint-assisted solves never set a record
+    if (prev == null || G.moves < prev) {
+      rec.isNew = prev != null; rec.pb = G.moves; pbs[key] = G.moves;
+      const ks = Object.keys(pbs);
+      for (let i = 0; i < ks.length - PB_MAX; i++) delete pbs[ks[i]];
+      store.set('pbMoves', pbs);
+    } else rec.tie = G.moves === prev;
+  }
+  let streak = safeInt(store.get('parStreak', 0), 0, 0, 9999), best = safeInt(store.get('parBest', 0), 0, 0, 9999);
+  if (store.get('parLast', '') !== key) { // replaying the same puzzle cannot farm the streak or the daily tally
+    streak = (!G.hintUsed && G.stars >= 3) ? streak + 1 : 0;
+    store.set('parStreak', streak); store.set('parLast', key);
+    if (streak > best) { best = streak; store.set('parBest', best); }
+    const day = todaySeed();
+    let td = store.get('today', null);
+    if (!td || typeof td !== 'object' || td.d !== day) td = { d: day, n: 0, s: 0 };
+    td.n = safeInt(td.n, 0, 0, 9999) + 1; td.s = safeInt(td.s, 0, 0, 99999) + safeInt(G.stars, 0, 0, 3);
+    store.set('today', td);
+  }
+  rec.combo = streak; rec.comboBest = best;
+  return rec;
+}
 // Gameplay card: par-speedrun (active in endless/level modes, never in daily)
 const isSpeedrunActive = () => G.mode !== 'daily' && (G.mode === 'endless' || G.mode === 'level');
 function getElapsed() {
@@ -2962,7 +3026,7 @@ function setCustomVillagers(raw) {
   const list = cleanVillagerList(raw);
   try {
     if (list.length) store.set(VILL_KEY, list);
-    else if (!NOSAVE) localStorage.removeItem('fayhatti.' + VILL_KEY);
+    else store.remove(VILL_KEY);
   } catch (e) {}
   villagersOf.cache = null;
   return list;
@@ -2988,6 +3052,15 @@ function villagersOf() {
   return list;
 }
 let villRep = { shown: false, until: 0, lastSat: null, back: [] };
+function updateVillPos() {
+  const el = $('villRep');
+  if (!el || !villRep.shown) return;
+  const BW = N * cs, gutPx = Math.max(cs * GUT, 44);
+  const botClear = H - (oy + BW + gutPx), topClear = oy - gutPx;
+  if (botClear >= 72) { el.style.top = 'auto'; el.style.bottom = Math.max(6, Math.floor((botClear - el.offsetHeight) / 2)) + 'px'; }
+  else if (topClear >= 72) { el.style.bottom = 'auto'; el.style.top = Math.max(6, Math.floor((topClear - el.offsetHeight) / 2)) + 'px'; }
+  else { el.style.top = 'auto'; el.style.bottom = '6px'; }
+}
 function hideVillReport() { villRep.shown = false; const el = $('villRep'); if (el) el.classList.remove('on'); }
 function renderVillReport(sat) {
   const el = $('villRep'); if (!el) return;
@@ -3021,7 +3094,7 @@ function updateVillReport(sat, quaked) {
   renderVillReport(sat);
   villRep.shown = true; villRep.everShown = true; villRep.until = performance.now() + 4500;
   const el = $('villRep');
-  if (el && !tutActive) { el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
+  if (el && !tutActive) { el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); updateVillPos(); }
 }
 function resetVillReport() { hideVillReport(); villRep = { shown: false, until: 0, lastSat: null, back: [] }; villagersOf.cache = null; }
 
@@ -3188,9 +3261,13 @@ const TUT_SVGS = [
 function updateTutPos() {
   const el = $('tutTip');
   if (!el || !tutActive) return;
-  const BW = N * cs, botSpace = H - (oy + BW), topSpace = oy;
-  if (botSpace >= 96) { el.style.top = 'auto'; el.style.bottom = Math.max(8, Math.floor((botSpace - el.offsetHeight) / 2)) + 'px'; }
-  else if (topSpace >= 96) { el.style.bottom = 'auto'; el.style.top = Math.max(8, Math.floor((topSpace - el.offsetHeight) / 2)) + 'px'; }
+  const BW = N * cs, gutPx = Math.max(cs * GUT, 44);
+  const botClear = H - (oy + BW + gutPx), topClear = oy - gutPx;
+  const botSpace = H - (oy + BW), topSpace = oy;
+  if (botClear >= 96) { el.style.top = 'auto'; el.style.bottom = Math.max(8, Math.floor((botClear - el.offsetHeight) / 2)) + 'px'; }
+  else if (topClear >= 96) { el.style.bottom = 'auto'; el.style.top = Math.max(8, Math.floor((topClear - el.offsetHeight) / 2)) + 'px'; }
+  else if (botSpace >= 96) { el.style.top = 'auto'; el.style.bottom = '6px'; }
+  else if (topSpace >= 96) { el.style.bottom = 'auto'; el.style.top = '6px'; }
   else { el.style.top = 'auto'; el.style.bottom = '6px'; }
 }
 function setTutStep(s) {
@@ -3237,8 +3314,11 @@ function nextQuake() {
   return isCalmQuake(G.pz, q) ? -1 : q;
 }
 
+let winTimer = 0, startTimer = 0, hintRecalcTimer = 0;
 function startPuzzle(mode, arg, opt = true) {
-  clearTimeout(botTimer); G.bot = null; clearHint();
+  clearTimeout(botTimer); clearTimeout(winTimer); clearTimeout(startTimer); clearTimeout(hintRecalcTimer);
+  botTimer = winTimer = startTimer = hintRecalcTimer = 0;
+  G.bot = null; clearHint();
   const firstHelp = typeof opt === 'boolean' ? opt : true;
   G.mode = mode; G.state = 'loading'; G.pz = null; disp = null; anims = []; particles = []; ripples = []; quakeTrauma = 0;
   G.hintActive = false; G.hintUsed = false; G.hintPlan = null; G.hintStep = 0; updateHintHud();
@@ -3257,7 +3337,8 @@ function startPuzzle(mode, arg, opt = true) {
     G.level = arg; G.seed = tierSeed(arg);
   }
   updateHud();
-  setTimeout(() => {
+  startTimer = setTimeout(() => {
+    startTimer = 0;
     const t0 = performance.now();
     let seed, cfg;
     if (mode === 'daily') { seed = /^\d+$/.test(G.seed) ? +G.seed : hashStr(G.seed); cfg = dailyConfig(G.seed); }
@@ -3269,7 +3350,9 @@ function startPuzzle(mode, arg, opt = true) {
     else { seed = hashStr('endless_' + G.tier + arg); cfg = endlessConfig(arg, G.tier); }
     let pz = null;
     for (let k = 0; !pz && k < 5; k++) pz = makePuzzle(seed + k * 7919, cfg);
+    for (let k = 5; !pz && k < 20; k++) pz = makePuzzle(seed + k * 7919, cfg);
     G.genMs = Math.round(performance.now() - t0);
+    if (!pz) { G.state = 'error'; updateHud(); toast(t('genFailed')); return; }
     G.pz = pz; G.ids = pz.start.slice(); G.moves = 0; G.undo = []; G.won = false; G.stars = 0; G.celebrateAt = 0; G.sat = []; G.riv = []; G.ferryActive = false; prevConnectedStops = 0; G.newMilestone = null; villagePulse.length = 0; resetVillReport();
     G.biome = biomeOverride || getBiome(mode, G.seed, mode === 'marathon' ? G.marathonStage : G.level);
     const isKrd = G.biome === 'karadeniz' && currentTheme === 'classic';
@@ -3347,11 +3430,13 @@ function doMove(m) {
   G.ids = cur;
   if (G.won) G.stars = (G.hintUsed && G.mode !== 'daily') ? 1 : starsFor(G.moves, pz.par);
   if (G.hintActive && G.hintPlan && G.mode !== 'daily') {
+    clearTimeout(hintRecalcTimer); hintRecalcTimer = 0;
     if (m === G.hintPlan[G.hintStep]) {
       G.hintStep++;
       if (G.hintStep >= G.hintPlan.length) G.hintActive = false;
     } else {
-      setTimeout(() => {
+      hintRecalcTimer = setTimeout(() => {
+        hintRecalcTimer = 0;
         if (G.hintActive && !G.won && G.state === 'play' && G.mode !== 'daily') {
           const np = getSolutionPath();
           if (np && np.length) { G.hintPlan = np; G.hintStep = 0; }
@@ -3372,7 +3457,7 @@ function doMove(m) {
 }
 function undo() {
   if (!G.pz || G.won || G.state !== 'play' || !G.undo.length || G.bot) return;
-  clearHint();
+  clearHint(); clearTimeout(hintRecalcTimer); hintRecalcTimer = 0;
   puzzleUndos++;
   trackEvent('undo', { fromMove: G.moves, undosInPuzzle: puzzleUndos });
   flushAnims();
@@ -3385,7 +3470,8 @@ function undo() {
 }
 function restart() {
   if (!G.pz || G.bot) return;
-  clearHint();
+  clearHint(); clearTimeout(winTimer); clearTimeout(startTimer); clearTimeout(hintRecalcTimer);
+  winTimer = startTimer = hintRecalcTimer = 0;
   puzzleRestarts++;
   trackEvent('restart', { movesAtRestart: G.moves, restartsInPuzzle: puzzleRestarts });
   flushAnims(); closeAll();
@@ -3407,7 +3493,7 @@ function restart() {
   if (tutActive) setTutStep(1);
 }
 function win() {
-  clearHint();
+  clearHint(); clearTimeout(hintRecalcTimer); hintRecalcTimer = 0;
   G.hintActive = false;
   updateHintHud();
   if (G.hintUsed && G.mode !== 'daily') G.stars = 1;
@@ -3460,6 +3546,7 @@ function win() {
       if (G.isUnderParTime) sfx.speedrun();
     }
   }
+  G.rec = recordProgress();
   if (ARENA_OK) {
     try {
       Arena.award('fay-hatti-first-win', t('awFirstWin'));
@@ -3487,10 +3574,11 @@ function win() {
   const shouldOfferCards = !BOT && !AUTO && DEMO == null && CARDS_PARAM !== 'none' && bsc >= CARD_EVERY;
   const cardsToOffer = shouldOfferCards ? pickTwoCardsToOffer(false) : null;
   if (cardsToOffer && cardsToOffer.length > 0) store.set('boardsSinceCard', 0);
+  clearTimeout(winTimer);
   if (cardsToOffer && cardsToOffer.length > 0) {
-    setTimeout(() => showCardPick(cardsToOffer), AUTO || RM ? 500 : 1400);
+    winTimer = setTimeout(() => { winTimer = 0; showCardPick(cardsToOffer); }, AUTO || RM ? 500 : 1400);
   } else {
-    setTimeout(showResult, AUTO || RM ? 500 : 1400);
+    winTimer = setTimeout(() => { winTimer = 0; showResult(); }, AUTO || RM ? 500 : 1400);
   }
   const msAnnounce = newMilestone ? ' · ' + t('badgeNew') + ' ' + (newMilestone[lang] || newMilestone.en).name : '';
   $('live').textContent = t('solvedT') + ' ' + t('resLine', { m: G.moves, p: pz.par }) + msAnnounce;
@@ -3498,7 +3586,13 @@ function win() {
 }
 
 // ---------------------------------------------------------------- animation queue
-const DUR = { slide: (RM ? 110 : 190) * SPEED, qDelay: (RM ? 60 : 160) * SPEED, quake: (RM ? 140 : 340) * SPEED };
+const DUR = { slide: 0, qDelay: 0, quake: 0 };
+function updateDur() {
+  DUR.slide = (RM ? 110 : 190) * SPEED;
+  DUR.qDelay = (RM ? 60 : 160) * SPEED;
+  DUR.quake = (RM ? 140 : 340) * SPEED;
+}
+updateDur();
 function pushAnim(kind, from, to, m) {
   const toPos = new Int8Array(NN);
   for (let i = 0; i < NN; i++) toPos[to[i]] = i;
@@ -3657,18 +3751,23 @@ function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w
 // (gece, kağıt, high contrast, ?noassets, or before the images load). Purely cosmetic: rules and layout untouched.
 const SPR = {}; let sprReady = false;
 const use3d = () => sprReady && !highContrast && currentTheme === 'classic';
+const hasSprite = (k) => !!(SPR[k] && SPR[k]._ok && SPR[k].naturalWidth > 0);
 (function loadSprites() {
-  if (QS.has('noassets')) return;
-  const names = ['dag', 'pinar', 'han', 'koy']; let n = 0;
+  if (NOASSETS) return;
+  const names = ['dag', 'pinar', 'han', 'koy']; let done = 0, ok = 0;
+  const finish = () => { if (++done === names.length && ok > 0) { sprReady = true; if (G.pz && cs) buildCaches(); } };
   for (const k of names) {
     const im = new Image();
-    im.onload = () => { if (++n === names.length) { sprReady = true; if (G.pz && cs) buildCaches(); } };
+    im.onload = () => { im._ok = true; ok++; finish(); };
+    im.onerror = () => { im._ok = false; finish(); };
     im.src = 'assets/3d/' + k + '.webp'; SPR[k] = im;
   }
 })();
 function drawSprite(x, k, X, Y, s, flip) {
+  if (!hasSprite(k)) return false;
   x.save(); x.translate(X + s / 2, Y + s / 2); if (flip) x.scale(-1, 1);
   x.drawImage(SPR[k], -s * 0.49, -s * 0.5, s * 0.98, s * 0.98); x.restore();
+  return true;
 }
 // soft studio light on a movable plate: warm key light from the top-left, clay shade at the bottom, a rim highlight
 function clayLight(c, s, ins, r) {
@@ -3691,6 +3790,7 @@ function layout() {
   ox = Math.round((W - N * cs) / 2); oy = Math.round((H - N * cs) / 2); pad = Math.round(cs * 0.2);
   buildCaches();
   if (tutActive) updateTutPos();
+  if (villRep.shown) updateVillPos();
 }
 const edgePt = (e, s) => [s / 2 + DC[e] * s / 2, s / 2 + DR[e] * s / 2];
 const isCorner = (m) => m === 3 || m === 6 || m === 12 || m === 9;
@@ -4594,8 +4694,37 @@ function drawVillage(x, X, Y, s, seed) {
     house(X + s * 0.28, Y + s * 0.86, s * 0.2, s * 0.15);
   }
 }
+let glowCache = null;
+function getGlowSprite(kind) {
+  const key = kind + '|' + cs + '|' + currentTheme + '|' + G.biome;
+  if (glowCache && glowCache[key]) return glowCache[key];
+  if (!glowCache || glowCache._cs !== cs || glowCache._th !== currentTheme || glowCache._bi !== G.biome) {
+    if (glowCache) for (const k in glowCache) if (glowCache[k] && glowCache[k].width) { glowCache[k].width = 0; glowCache[k].height = 0; }
+    glowCache = { _cs: cs, _th: currentTheme, _bi: G.biome };
+  }
+  const [gc, gx] = mkCanvas(cs, cs);
+  if (kind === 'village') {
+    const gl = gx.createRadialGradient(cs / 2, cs * 0.65, 2, cs / 2, cs * 0.65, cs * 0.5);
+    if (currentTheme === 'gece') { gl.addColorStop(0, 'rgba(255,200,60,.65)'); gl.addColorStop(1, 'rgba(255,180,40,0)'); }
+    else if (currentTheme === 'kagit') { gl.addColorStop(0, 'rgba(255,225,140,.5)'); gl.addColorStop(1, 'rgba(255,225,140,0)'); }
+    else if (G.biome === 'ege') { gl.addColorStop(0, 'rgba(240,184,58,.55)'); gl.addColorStop(1, 'rgba(240,184,58,0)'); }
+    else if (G.biome === 'karadeniz') { gl.addColorStop(0, 'rgba(120,225,160,.55)'); gl.addColorStop(1, 'rgba(120,225,160,0)'); }
+    else if (G.biome === 'kapadokya') { gl.addColorStop(0, 'rgba(232,164,54,.55)'); gl.addColorStop(1, 'rgba(232,164,54,0)'); }
+    else { gl.addColorStop(0, 'rgba(255,214,120,.55)'); gl.addColorStop(1, 'rgba(255,214,120,0)'); }
+    gx.fillStyle = gl; gx.fillRect(0, 0, cs, cs);
+  } else {
+    const gl = gx.createRadialGradient(cs / 2, cs / 2, 1, cs / 2, cs / 2, cs * 0.28);
+    gl.addColorStop(0, 'rgba(255,214,120,1)'); gl.addColorStop(1, 'rgba(255,214,120,0)');
+    gx.fillStyle = gl; gx.beginPath(); gx.arc(cs / 2, cs / 2, cs * 0.28, 0, 7); gx.fill();
+  }
+  glowCache[key] = gc;
+  return gc;
+}
+function releaseCanvas(c) { if (c) { c.width = 0; c.height = 0; } }
 function buildCaches() {
   if (!G.pz || !cs) return;
+  if (baseC && baseC.c) releaseCanvas(baseC.c);
+  for (let i = 0; i < plates.length; i++) releaseCanvas(plates[i]);
   const pz = G.pz, S = N * cs + 2 * pad;
   const [c, x] = mkCanvas(S, S);
   baseC = { c, S };
@@ -4697,7 +4826,7 @@ function buildCaches() {
       if (!pz.fixed[i]) continue;
       const k = pz.tiles[i] >> 4;
       const sp = use3d() ? (k === KM ? 'dag' : k === KS ? 'pinar' : k === KH ? 'han' : k === KV ? 'koy' : null) : null;
-      if (sp) { drawSprite(x, sp, X, Y, cs, (i * 7 + 3) % 2 === 1); continue; }
+      if (sp && drawSprite(x, sp, X, Y, cs, (i * 7 + 3) % 2 === 1)) continue;
       if (k === KM) drawMountain(x, X, Y, cs); else if (k === KS) drawSpring(x, X, Y, cs); else if (k === KH) drawHan(x, X, Y, cs); else if (k === KV) drawVillage(x, X, Y, cs, i * 31 + 5);
     }
   }
@@ -4827,8 +4956,14 @@ function updateTimerHud(now) {
   }
 }
 
+let rafId = 0;
+const movingBuf = new Uint8Array(NN);
+function startLoop() { if (!rafId && !document.hidden) rafId = requestAnimationFrame(frame); }
+function stopLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
 function frame(now) {
-  requestAnimationFrame(frame);
+  rafId = 0;
+  if (document.hidden) return;
+  rafId = requestAnimationFrame(frame);
   const dt = Math.min(64, now - (lastNow || now)); lastNow = now;
   fpsTick(now);
   updateTimerHud(now);
@@ -4915,7 +5050,7 @@ function frame(now) {
   }
   // movable tiles
   ctx.save(); ctx.beginPath(); ctx.rect(ox, oy, BW, BW); ctx.clip();
-  const moving = new Uint8Array(NN);
+  const moving = movingBuf; moving.fill(0);
   for (let i = 0; i < NN; i++) {
     if (pz.fixed[i]) continue;
     const id = ids[i];
@@ -4955,11 +5090,9 @@ function frame(now) {
       // Kervansaray Stop: active lantern glow on road distribution node when connected (tile-kervansaray card)
       if (isKervansarayActive() && popcount(v & 15) >= 3) {
         const glPulse = RM ? 0.65 : 0.6 + 0.25 * Math.sin(time * 3.5 + i);
-        const gl = ctx.createRadialGradient(X + cs / 2, Y + cs / 2, 1, X + cs / 2, Y + cs / 2, cs * 0.28);
-        gl.addColorStop(0, `rgba(255,214,120,${glPulse})`);
-        gl.addColorStop(1, 'rgba(255,214,120,0)');
-        ctx.fillStyle = gl;
-        ctx.beginPath(); ctx.arc(X + cs / 2, Y + cs / 2, cs * 0.28, 0, 7); ctx.fill();
+        ctx.save(); ctx.globalAlpha = glPulse;
+        ctx.drawImage(getGlowSprite('lantern'), X, Y, cs, cs);
+        ctx.restore();
       }
     }
     else if (k === KF && disp.dR[i] >= 0) {
@@ -5008,14 +5141,7 @@ function frame(now) {
     const tutBadge = tutActive && tutStep === 3 && !ok && !RM ? 0.12 * Math.sin(now / 240 + n) : 0;
     const pulse = G.celebrateAt ? Math.max(0, 1 - Math.abs((now - G.celebrateAt) / 1000 - 0.35 - n * 0.12) * 4) : tutBadge;
     if (ok) {
-      const gl = ctx.createRadialGradient(X + cs / 2, Y + cs * 0.65, 2, X + cs / 2, Y + cs * 0.65, cs * 0.5);
-      if (currentTheme === 'gece') { gl.addColorStop(0, 'rgba(255,200,60,.65)'); gl.addColorStop(1, 'rgba(255,180,40,0)'); }
-      else if (currentTheme === 'kagit') { gl.addColorStop(0, 'rgba(255,225,140,.5)'); gl.addColorStop(1, 'rgba(255,225,140,0)'); }
-      else if (G.biome === 'ege') { gl.addColorStop(0, 'rgba(240,184,58,.55)'); gl.addColorStop(1, 'rgba(240,184,58,0)'); }
-      else if (G.biome === 'karadeniz') { gl.addColorStop(0, 'rgba(120,225,160,.55)'); gl.addColorStop(1, 'rgba(120,225,160,0)'); }
-      else if (G.biome === 'kapadokya') { gl.addColorStop(0, 'rgba(232,164,54,.55)'); gl.addColorStop(1, 'rgba(232,164,54,0)'); }
-      else { gl.addColorStop(0, 'rgba(255,214,120,.55)'); gl.addColorStop(1, 'rgba(255,214,120,0)'); }
-      ctx.fillStyle = gl; ctx.fillRect(X, Y, cs, cs);
+      ctx.drawImage(getGlowSprite('village'), X, Y, cs, cs);
     }
     // T203: 300 ms pulse on a village tile the moment it becomes connected
     const vp = villagePulse[n] ? (now - villagePulse[n]) / 300 : 1;
@@ -5397,14 +5523,25 @@ cv.addEventListener('pointerleave', () => { if (!drag) hover = -1; });
 addEventListener('blur', () => { drag = null; hover = -1; });
 addEventListener('keydown', (e) => {
   audio();
-  if ($('help').classList.contains('on') && (e.key === 'Escape' || e.key === 'Enter')) { closeHelp(); e.preventDefault(); return; }
-  if ($('hint') && $('hint').classList.contains('on') && (e.key === 'Escape' || e.key === 'Enter')) { closeHint(); e.preventDefault(); return; }
-  if ($('verify').classList.contains('on') && (e.key === 'Escape' || e.key === 'Enter')) { closeVerify(); e.preventDefault(); return; }
-  if ($('news').classList.contains('on') && (e.key === 'Escape' || e.key === 'Enter')) { closeNews(); e.preventDefault(); return; }
-  if ($('ledger').classList.contains('on') && (e.key === 'Escape' || e.key === 'Enter')) { closeLedger(); e.preventDefault(); return; }
+  const openOv = document.querySelector('.ov.on');
+  if (openOv && e.key === 'Tab') {
+    const focusables = [...openOv.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled]),select:not([disabled]),summary,[tabindex]:not([tabindex="-1"])')]
+      .filter((el) => el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden');
+    if (focusables.length) {
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !openOv.contains(document.activeElement))) { last.focus(); e.preventDefault(); return; }
+      if (!e.shiftKey && (document.activeElement === last || !openOv.contains(document.activeElement))) { first.focus(); e.preventDefault(); return; }
+    }
+  }
+  const onCtrl = !!(e.target && e.target.closest && e.target.closest('button,a,input,textarea,select,summary,[role="button"]'));
+  if ($('help').classList.contains('on') && (e.key === 'Escape' || (e.key === 'Enter' && !onCtrl))) { closeHelp(); e.preventDefault(); return; }
+  if ($('hint') && $('hint').classList.contains('on') && e.key === 'Escape') { closeHint(); e.preventDefault(); return; }
+  if ($('verify').classList.contains('on') && (e.key === 'Escape' || (e.key === 'Enter' && !onCtrl))) { closeVerify(); e.preventDefault(); return; }
+  if ($('news').classList.contains('on') && (e.key === 'Escape' || (e.key === 'Enter' && !onCtrl))) { closeNews(); e.preventDefault(); return; }
+  if ($('ledger').classList.contains('on') && (e.key === 'Escape' || (e.key === 'Enter' && !onCtrl))) { closeLedger(); e.preventDefault(); return; }
   if ($('cardPick') && $('cardPick').classList.contains('on') && e.key === 'Escape') { closeCardPick(); e.preventDefault(); return; }
   if (e.key === 'Escape' && (($('menu').classList.contains('on') && G.pz) || $('result').classList.contains('on'))) { sfx.click(); closeAll(); e.preventDefault(); return; }
-  if (document.querySelector('.ov.on')) return;
+  if (openOv) return;
   if (G.state !== 'play' || G.bot) return;
   const k = e.key.toLowerCase();
   if (cursor < 0 && /^(w|a|s|d|arrow)/.test(k)) cursor = 12;
@@ -5435,7 +5572,7 @@ function updateHud() {
   const st = G.pz ? (G.won ? G.stars : ((G.hintUsed && G.mode !== 'daily') ? 1 : starsFor(G.moves, G.pz.par))) : 0;
   $('vStars').innerHTML = [0, 1, 2].map((i) => starSvg(i < st, 18)).join('');
   $('vStars').setAttribute('aria-label', t('starsLabel', { n: st }));
-  ['bMenuClose', 'bHelpClose', 'bResultClose'].forEach((id) => $(id).setAttribute('aria-label', t('close')));
+  ['bMenuClose', 'bHelpClose', 'bResultClose', 'bVerifyCloseX', 'bCardPickClose', 'bHintCloseX'].forEach((id) => { const el = $(id); if (el) el.setAttribute('aria-label', t('close')); });
   updateStreakHud();
   const stTimer = $('statTimer');
   if (stTimer) {
@@ -5457,6 +5594,7 @@ function updateHud() {
   }
   const q = $('quake'), nq = nextQuake();
   if (G.state === 'loading') { q.className = 'calm'; $('tQuake').textContent = t('loading'); }
+  else if (G.state === 'error') { q.className = 'calm'; $('tQuake').textContent = t('genFailed'); }
   else if (nq < 0) { q.className = 'calm'; $('tQuake').textContent = t('calm'); }
   else if (quakeTrauma > 0) { q.className = 'quaking'; $('tQuake').textContent = t('quakeActive'); }
   else {
@@ -5537,11 +5675,13 @@ function badgeSvg(id, unl) {
     : '<svg viewBox="0 0 32 32" class="badge-svg" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#dfd0b5"/><polygon points="16,3 19.1,8.6 25.2,6.8 23.4,12.9 29,16 23.4,19.1 25.2,25.2 19.1,23.4 16,29 12.9,23.4 6.8,25.2 8.6,19.1 3,16 8.6,12.9 6.8,6.8 12.9,8.6" fill="none" stroke="#8d7f69" stroke-width="1.2" stroke-dasharray="2 2"/><circle cx="16" cy="16" r="2" fill="#8d7f69"/></svg>';
 }
 
+const safeInt = (v, d = 0, min = 0, max = 1e6) => { const n = Math.floor(Number(v)); return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : d; };
+const isPortal = () => !!(window.Arena && Arena.portal && Arena.portal.name && Arena.portal.name !== 'none');
 let selectedBadgeId = null;
 function renderMilestones() {
   const el = $('mBadges');
   if (!el) return;
-  const highest = store.get('endless', 1);
+  const highest = safeInt(store.get('endless', 1), 1, 1);
   const completed = Math.max(0, highest - 1);
   const unlockedCount = MILESTONES.filter((m) => completed >= m.level).length;
   $('tBadgesTitle').textContent = t('badgesTitle');
@@ -5593,8 +5733,11 @@ function renderMilestones() {
 function fillMenu() {
   $('mSub').textContent = t('sub');
   const ds = todaySeed(), done = store.get('daily.' + ds, null);
-  $('bDaily').innerHTML = `${t('daily')}<small>${seedLabel(ds)} · ${done ? t('solvedOn') + ' ' + '★'.repeat(done.s) + ' ' + done.m + ' ' + t('movesWord') : t('playTag')}</small>`;
-  $('bEndless').innerHTML = `${t('endless')}<small>${t('tier_' + G.tier)} · ${t('level', { n: store.get(tierKey(G.tier), 1) })}</small>`;
+  const doneStars = done && typeof done === 'object' ? safeInt(done.s, 0, 0, 3) : 0;
+  const doneMoves = done && typeof done === 'object' ? safeInt(done.m, 0, 0) : 0;
+  const endlessLvl = safeInt(store.get(tierKey(G.tier), 1), 1, 1);
+  $('bDaily').innerHTML = `${t('daily')}<small>${seedLabel(ds)} · ${done && doneMoves > 0 ? t('solvedOn') + ' ' + '★'.repeat(doneStars) + ' ' + doneMoves + ' ' + t('movesWord') : t('playTag')}</small>`;
+  $('bEndless').innerHTML = `${t('endless')}<small>${t('tier_' + G.tier)} · ${t('level', { n: endlessLvl })}</small>`;
   $('mTierLabel').textContent = t('tierLabel');
   [['tierKolay', 'kolay'], ['tierNormal', 'normal'], ['tierZor', 'zor']].forEach(([id, k]) => {
     const el = $(id); if (!el) return;
@@ -5603,7 +5746,7 @@ function fillMenu() {
     el.setAttribute('aria-checked', String(G.tier === k));
   });
   $('tierHint').textContent = t('tierDesc_' + G.tier);
-  const mStage = store.get('marathon.' + ds, 1);
+  const mStage = safeInt(store.get('marathon.' + ds, 1), 1, 1);
   const bMarathon = $('bMarathon');
   if (bMarathon) bMarathon.innerHTML = `${t('marathon')}<small>${t('marathonTag', { d: seedLabel(ds), s: mStage })}</small>`;
   renderMilestones();
@@ -5611,6 +5754,7 @@ function fillMenu() {
   $('bLedger').innerHTML = `${t('ledger')}<small>${t('ledgerSub')}</small>`;
   $('bNews').innerHTML = `${t('news')}<small>${t('newsSub')}</small>`;
   $('verTag').textContent = t('verLabel'); $('lAllGames').textContent = t('allGames');
+  $('lAllGames').style.display = isPortal() ? 'none' : '';
   if ($('news').classList.contains('on')) renderNews();
   if ($('ledger').classList.contains('on')) renderLedger();
   $('bVerify').innerHTML = `${t('integrity')}<small>${t('freezeSub')}</small>`;
@@ -5772,7 +5916,62 @@ function runSeedVerification(fromStr = '20261130', toStr = '20261231') {
   lastIntegrityReport = report;
   return report;
 }
-let verifyReturn = null;
+let verifyReturn = null, verifyRunToken = 0;
+function runSeedVerificationAsync(fromStr = '20261130', toStr = '20261231', onProgress, onDone) {
+  const token = ++verifyRunToken;
+  const seeds = getDailySeedList(fromStr, toStr);
+  const results = [];
+  let idx = 0, solvable = 0, totalPar = 0, minPar = 999, maxPar = 0;
+  function step() {
+    if (token !== verifyRunToken) return;
+    const end = Math.min(idx + 2, seeds.length);
+    for (; idx < end; idx++) {
+      const res = verifyDailySeed(seeds[idx]);
+      results.push(res);
+      if (res.ok) {
+        solvable++;
+        totalPar += res.par;
+        if (res.par < minPar) minPar = res.par;
+        if (res.par > maxPar) maxPar = res.par;
+      }
+    }
+    if (onProgress) onProgress(idx, seeds.length);
+    if (idx < seeds.length) {
+      setTimeout(step, 0);
+    } else {
+      const report = {
+        range: { from: String(fromStr).replace(/-/g, ''), to: String(toStr).replace(/-/g, '') },
+        total: seeds.length,
+        solvable,
+        ok: solvable === seeds.length,
+        avgPar: solvable ? +(totalPar / solvable).toFixed(2) : 0,
+        minPar: minPar === 999 ? 0 : minPar,
+        maxPar,
+        freezeDate: '2026-11-30',
+        results,
+      };
+      lastIntegrityReport = report;
+      if (onDone) onDone(report);
+    }
+  }
+  setTimeout(step, 0);
+}
+function startVerifyRun(withChime = false) {
+  $('bVerifyRun').disabled = true;
+  $('vfyStatus').textContent = t('freezeRunning');
+  runSeedVerificationAsync(
+    '20261130',
+    '20261231',
+    (done, total) => { if ($('verify').classList.contains('on')) $('vfyStatus').textContent = t('freezeProgress', { done, total }); },
+    (rep) => {
+      $('bVerifyRun').disabled = false;
+      if ($('verify').classList.contains('on')) {
+        updateVerifyUi(rep);
+        if (withChime) { sfx.verified(); vibe(30); }
+      }
+    }
+  );
+}
 function openVerify() {
   pauseTimer();
   verifyReturn = $('menu').classList.contains('on') ? 'menu' : null;
@@ -5780,12 +5979,23 @@ function openVerify() {
   $('vfyTitle').textContent = t('freezeTitle');
   $('bVerifyRun').textContent = t('freezeRun');
   $('bVerifyClose').textContent = t('gotIt');
-  if (!lastIntegrityReport) runSeedVerification('20261130', '20261231');
-  updateVerifyUi(lastIntegrityReport);
+  $('bVerifyCloseX').setAttribute('aria-label', t('close'));
   $('verify').classList.add('on');
+  if (lastIntegrityReport) {
+    $('bVerifyRun').disabled = false;
+    updateVerifyUi(lastIntegrityReport);
+  } else {
+    $('vfySeal').innerHTML = renderSealSvg(false);
+    $('vfyRange').textContent = t('freezeRange', { from: seedLabel('20261130'), to: seedLabel('20261231') });
+    $('vfyPar').textContent = '';
+    $('vfyStamp').textContent = t('freezeSeal');
+    startVerifyRun(false);
+  }
   if (!COARSE) setTimeout(() => $('bVerifyClose').focus(), 30);
 }
 function closeVerify() {
+  verifyRunToken++;
+  $('bVerifyRun').disabled = false;
   sfx.click();
   $('verify').classList.remove('on');
   if (verifyReturn === 'menu') openMenu();
@@ -5820,15 +6030,46 @@ function ledgerData() {
 function renderLedger() {
   const d = ledgerData(), today = todaySeed();
   $('ldTitle').textContent = t('ledTitle');
-  const cell = (lbl, val) => '<div>' + lbl + '<b>' + val + '</b></div>';
-  $('ledStats').innerHTML = cell(t('ledSolved'), d.solved) + cell(t('ledStars'), d.stars) + cell(t('ledPerfect'), d.perfect) + cell(t('ledStreak'), checkStreak())
-    + cell(t('ledEndless'), t('ledLevel', { n: store.get('endless', 1) }));
-  $('ledGrid').innerHTML = d.days.map((x) => {
-    const s = x.r && typeof x.r.s === 'number' ? Math.max(0, Math.min(3, x.r.s)) : 0;
+  const statsEl = $('ledStats');
+  statsEl.textContent = '';
+  const addCell = (lbl, val, full) => {
+    const div = document.createElement('div');
+    if (full) div.style.gridColumn = '1 / -1';
+    div.appendChild(document.createTextNode(lbl));
+    const b = document.createElement('b');
+    if (full) b.style.fontSize = '16px';
+    b.textContent = String(val);
+    div.appendChild(b);
+    statsEl.appendChild(div);
+  };
+  const lvlKolay = safeInt(store.get(tierKey('kolay'), 1), 1, 1);
+  const lvlNormal = safeInt(store.get(tierKey('normal'), 1), 1, 1);
+  const lvlZor = safeInt(store.get(tierKey('zor'), 1), 1, 1);
+  addCell(t('ledSolved'), d.solved);
+  addCell(t('ledStars'), d.stars);
+  addCell(t('ledPerfect'), d.perfect);
+  addCell(t('ledStreak'), checkStreak());
+  const tdy = store.get('today', null);
+  const tdOk = tdy && typeof tdy === 'object' && tdy.d === today;
+  addCell(t('ledParBest'), safeInt(store.get('parBest', 0), 0, 0, 9999));
+  addCell(t('ledToday'), t('ledTodayVal', { n: tdOk ? safeInt(tdy.n, 0, 0, 9999) : 0, s: tdOk ? safeInt(tdy.s, 0, 0, 99999) : 0 }));
+  addCell(t('ledEndless'), t('ledEndlessTiers', { e: lvlKolay, n: lvlNormal, h: lvlZor }), true);
+  const gridEl = $('ledGrid');
+  gridEl.textContent = '';
+  d.days.forEach((x) => {
+    const s = x.r && typeof x.r.s === 'number' ? Math.max(0, Math.min(3, Math.floor(x.r.s))) : 0;
     const ds = x.seed.slice(6) + '.' + x.seed.slice(4, 6) + '.' + x.seed.slice(0, 4);
     const lbl = s ? t('ledDay', { d: ds, s }) : t('ledNone', { d: ds });
-    return '<div class="ld' + (s ? ' s' + s : '') + (x.seed === today ? ' today' : '') + '" role="listitem" aria-label="' + lbl + '" title="' + lbl + '"><b>' + (+x.seed.slice(6)) + '</b><span aria-hidden="true">' + (s ? '★'.repeat(s) : '·') + '</span></div>';
-  }).join('');
+    const item = document.createElement('div');
+    item.className = 'ld' + (s ? ' s' + s : '') + (x.seed === today ? ' today' : '');
+    item.setAttribute('role', 'listitem');
+    item.setAttribute('aria-label', lbl);
+    item.title = lbl;
+    const b = document.createElement('b'); b.textContent = String(+x.seed.slice(6));
+    const sp = document.createElement('span'); sp.setAttribute('aria-hidden', 'true'); sp.textContent = s ? '★'.repeat(s) : '·';
+    item.append(b, sp);
+    gridEl.appendChild(item);
+  });
   $('ledNote').textContent = t('ledNote'); $('bLedgerOk').textContent = t('gotIt'); $('bLedgerClose').setAttribute('aria-label', t('close'));
 }
 function openLedger() {
@@ -6239,7 +6480,7 @@ function showResult() {
   if (!G.won) return;
   closeAll(false);
   $('rTitle').textContent = t('solvedT');
-  $('rStars').innerHTML = [0, 1, 2].map((i) => starSvg(i < G.stars, 46)).join('') + '<img class="face3d l" src="assets/3d/cob-yuz.webp" alt=""><img class="face3d r" src="assets/3d/har-yuz.webp" alt="">';
+  $('rStars').innerHTML = [0, 1, 2].map((i) => starSvg(i < G.stars, 46)).join('') + (NOASSETS ? '' : '<img class="face3d l" src="assets/3d/cob-yuz.webp" alt=""><img class="face3d r" src="assets/3d/har-yuz.webp" alt="">');
   const mb = $('rMilestone');
   if (mb) {
     if (G.newMilestone) {
@@ -6254,6 +6495,21 @@ function showResult() {
   $('rLine').textContent = t('resLine', { m: G.moves, p: G.pz.par }) + (G.hintUsed && G.mode !== 'daily' ? ' · ' + t('hintUsedTag') : '');
   updateStreakHud();
   if (streakIncreased) { triggerStreakPop(); streakIncreased = false; }
+  const rRec = $('rRecord');
+  if (rRec) {
+    const rc = G.rec, pop = RM ? '' : ' streak-pop';
+    let h = '';
+    if (rc) {
+      if (rc.isNew) h += `<span class="pill best${pop}">${t('recNew')}</span>`;
+      else if (rc.tie) h += `<span class="pill">${t('recTie')}</span>`;
+      if (rc.pb != null) h += `<span>${t('recBest', { m: rc.pb })}</span>`;
+      if (rc.combo >= 2) h += `<span class="pill best${pop}">${t('parCombo', { n: rc.combo })}</span>`;
+      if (rc.combo >= 2 && rc.comboBest > rc.combo) h += `<span style="font-size:12px;opacity:.8">${t('parComboBest', { n: rc.comboBest })}</span>`;
+    }
+    rRec.innerHTML = h;
+    rRec.style.display = h ? 'flex' : 'none';
+    if (rc && (rc.isNew || rc.combo >= 2)) sfx.record(rc.combo);
+  }
   const rSp = $('rSpeedrun');
   if (rSp) {
     if (isSpeedrunActive() && G.finalTime != null) {
@@ -6283,8 +6539,12 @@ function showResult() {
   const ra = $('rAnother');
   if (ra) {
     const others = window.Arena && Arena.games ? Arena.games.filter((g) => g !== 'fay-hatti') : [];
-    if (others.length && !BOT) {
-      if (!ra.getAttribute('href')) ra.href = 'https://furkiozknn.github.io/' + others[Math.floor(Math.random() * others.length)] + '/';
+    if (others.length && !BOT && !isPortal()) {
+      const seedKey = G.mode + ':' + G.seed;
+      if (!ra.getAttribute('href') || ra.dataset.forSeed !== seedKey) {
+        ra.href = 'https://furkiozknn.github.io/' + others[Math.floor(Math.random() * others.length)] + '/';
+        ra.dataset.forSeed = seedKey;
+      }
       ra.textContent = t('anotherGame'); ra.style.display = 'flex';
     } else ra.style.display = 'none';
   }
@@ -6405,24 +6665,19 @@ $('bTutNext').onclick = () => { sfx.click(); if (tutStep < 3) setTutStep(tutStep
 $('bTutPrev').onclick = () => { sfx.click(); if (tutStep > 1) setTutStep(tutStep - 1); };
 $('bTutClose').onclick = () => { sfx.click(); hideTut(true); };
 $('bVerifyClose').onclick = closeVerify;
+$('bVerifyCloseX').onclick = closeVerify;
 $('bNews').onclick = () => { sfx.click(); openNews(); };
 $('bNewsOk').onclick = closeNews; $('bNewsClose').onclick = closeNews;
 $('bLedger').onclick = () => { sfx.click(); openLedger(); };
 $('bLedgerOk').onclick = closeLedger; $('bLedgerClose').onclick = closeLedger;
 $('bHiClose').onclick = closeHint;
+$('bHintCloseX').onclick = closeHint;
+$('bCardPickClose').onclick = closeCardPick;
 $('bStepHint').onclick = stepHint;
 $('bCloseHint').onclick = () => { G.hintActive = false; updateHintHud(); updateHud(); };
 $('bVerifyRun').onclick = () => {
   sfx.click();
-  $('bVerifyRun').disabled = true;
-  $('vfyStatus').textContent = t('freezeRunning');
-  setTimeout(() => {
-    const rep = runSeedVerification('20261130', '20261231');
-    updateVerifyUi(rep);
-    $('bVerifyRun').disabled = false;
-    sfx.verified();
-    vibe(30);
-  }, 40);
+  startVerifyRun(true);
 };
 $('bShare').onclick = share;
 $('bSaveCard').onclick = saveShareCard;
@@ -6454,7 +6709,7 @@ $('thKagit').onclick = () => { sfx.click(); applyTheme('kagit'); };
 [['bmAuto', null], ['bmBozkir', 'bozkir'], ['bmKapadokya', 'kapadokya'], ['bmKaradeniz', 'karadeniz'], ['bmEge', 'ege']].forEach(([id, b]) => {
   $(id).onclick = () => { sfx.click(); applyBiome(b); fillMenu(); };
 });
-document.querySelectorAll('.ov').forEach((o) => o.addEventListener('click', (e) => { if (e.target === o && o.id !== 'menu') { if (o.id === 'help') closeHelp(); else if (o.id === 'verify') closeVerify(); else if (o.id === 'hint') closeHint(); else if (o.id === 'cardPick') closeCardPick(); else { o.classList.remove('on'); resumeTimer(); } } }));
+document.querySelectorAll('.ov').forEach((o) => o.addEventListener('click', (e) => { if (e.target === o && o.id !== 'menu') { if (o.id === 'help') closeHelp(); else if (o.id === 'verify') closeVerify(); else if (o.id === 'hint') closeHint(); else if (o.id === 'cardPick') closeCardPick(); else if (o.id === 'news') closeNews(); else if (o.id === 'ledger') closeLedger(); else { o.classList.remove('on'); resumeTimer(); } } }));
 
 // ---------------------------------------------------------------- debug overlay, API, boot
 let fpsN = 0, fpsT = 0, fps = 0;
@@ -6463,7 +6718,7 @@ function dbg() {
   if (!DEBUG) return;
   const el = $('debug'), pz = G.pz;
   el.style.display = 'block';
-  el.textContent = `fps ${fps}  dpr ${DPR}  cell ${cs}px\nseed ${G.seed}  K ${pz ? pz.K : '-'}  par ${pz ? pz.par : '-'}\ngen ${G.genMs} ms  nodes ${pz ? pz.solveNodes : '-'}\nmoves ${G.moves}  quake ${G.moves % 5}  motes ${motes.length}\nevents ${telemetryLog.length}` + (G.bot ? `\nbot ${G.bot.strategy} plan ${G.bot.plan.length} (${G.bot.ms} ms)` : '');
+  el.textContent = `fps ${fps}  dpr ${DPR}  cell ${cs}px\nseed ${G.seed}  K ${pz ? pz.K : '-'}  par ${pz ? pz.par : '-'}\ngen ${G.genMs} ms  nodes ${pz ? pz.solveNodes : '-'}\nmoves ${G.moves}  quake ${pz && pz.quakes ? G.moves % pz.quakes.length : '-'}  motes ${motes.length}\nevents ${telemetryLog.length}` + (G.bot ? `\nbot ${G.bot.strategy} plan ${G.bot.plan.length} (${G.bot.ms} ms)` : '');
 }
 const GLYPH = { 0: '..', 3: 'VV', 4: 'SS', 5: 'HH', 6: 'MM', 7: 'FF', 8: 'BB', 9: 'XX' };
 window.fayHatti = {
@@ -6485,7 +6740,7 @@ window.fayHatti = {
   offer: (force = true) => {
     const pair = pickTwoCardsToOffer(force);
     if (pair && pair.length > 0) {
-      showCardPick(pair);
+      showCardPick(pair, true);
       return pair;
     }
     return null;
@@ -6560,7 +6815,9 @@ window.fayHatti = {
     const pz = { seed: 'bridge-demo', cfg: { K: 2, nv: 2, nm: 2, minPar: 1, bridge: true }, tiles: vals, fixed, spring: 2, han: 10, villages, needRiver: true, needRoad: true, perms, lens, moveList, quakes, K: 2, par: 1, attempts: 1 };
     const scrambled = applyPerm(new Uint8Array(NN).map((_, i) => i), perms[2 * 2]);
     pz.start = scrambled; pz.solution = [2 * 2 + 1]; pz.solveNodes = 1;
-    clearTimeout(botTimer); G.bot = null; G.mode = 'endless'; G.level = 4; G.seed = 'bridge-demo'; G.state = 'play'; G.pz = pz;
+    clearTimeout(botTimer); clearTimeout(winTimer); clearTimeout(startTimer); clearTimeout(hintRecalcTimer);
+    botTimer = winTimer = startTimer = hintRecalcTimer = 0;
+    G.bot = null; G.mode = 'endless'; G.level = 4; G.seed = 'bridge-demo'; G.state = 'play'; G.pz = pz;
     G.ids = scrambled.slice(); G.moves = 0; G.undo = []; G.won = false; G.stars = 0; G.place = 'Köprü';
     closeAll(); buildCaches(); settle(true); updateHud();
     return true;
@@ -6575,7 +6832,8 @@ window.fayHatti = {
   get hintActive() { return G.hintActive || (hint && performance.now() < hint.until); },
 };
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) pauseTimer(); else if (!document.querySelector('.ov.on')) resumeTimer();
+  if (document.hidden) { pauseTimer(); stopLoop(); }
+  else { lastNow = 0; startLoop(); if (!document.querySelector('.ov.on')) resumeTimer(); }
   trackEvent(document.hidden ? 'session_hide' : 'session_show', {
     state: G.state,
     moves: G.moves,
@@ -6605,7 +6863,13 @@ if (tc) tc.setAttribute('content', currentTheme === 'gece' ? '#0b111a' : current
 // No gear button: the bottom-right corner holds the toolbar, so the panel opens from the menu (bA11y).
 if (window.Arena) {
   Arena.lang(lang);
-  Arena.on('settings', (s) => { RM = RM_OS || !!s.reducedMotion; });
+  Arena.on('settings', (s) => {
+    RM = RM_OS || !!s.reducedMotion;
+    updateDur();
+    if (typeof s.highContrast === 'boolean' && s.highContrast !== arenaSeen.hc) { arenaSeen.hc = s.highContrast; if (s.highContrast !== highContrast) setContrast(s.highContrast, false); }
+    if (typeof s.vibration === 'boolean' && s.vibration !== arenaSeen.vib) { arenaSeen.vib = s.vibration; if (s.vibration !== haptic) setHaptic(s.vibration, false); }
+  });
+  arenaSeen.hc = !!Arena.settings.highContrast; arenaSeen.vib = Arena.settings.vibration !== false;
   Arena.on('pause', () => { pauseTimer(); if (AC && AC.state === 'running') AC.suspend().catch(() => {}); });
   Arena.on('resume', () => { if (!document.querySelector('.ov.on')) resumeTimer(); if (AC && !muted && AC.state === 'suspended') AC.resume().catch(() => {}); });
 }
@@ -6615,7 +6879,7 @@ setReach(reach, false);
 applyContrast();
 layout();
 updateHud();
-requestAnimationFrame(frame);
+startLoop();
 {
   const seedQ = (QS.get('seed') || '').replace(/-/g, ''), levelQ = parseInt(QS.get('level'), 10), marathonQ = QS.get('marathon');
   if (levelQ > 0) startPuzzle('endless', levelQ);
