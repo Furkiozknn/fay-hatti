@@ -33,6 +33,9 @@
 ## What's new in v1.4.1 (December 2026)
 
 - **Personal best & par streak:** the result screen shows your best move count for that puzzle (with a "New personal best!" badge), and a par streak counts consecutive three-star solves. My Ledger adds "Best par streak" and a "Today" tally. All kept on-device only.
+- **Daily countdown & puzzle number:** after the daily puzzle the result screen counts down to the next map (local midnight), and the share text carries a daily number (`#N`, days since 2026-01-01).
+- **Relaxed mode:** a menu toggle hides stars and par on screen (scoring and saved records are unchanged); stored on-device as `fayhatti.calm`.
+- **Colour-independent village mark:** a village whose needs are all met shows a small check mark on the board.
 - **Stability fixes:** `Enter` now activates focused dialog buttons (such as Hint's "Show Path"), rapid restarts/mode switches cancel pending timers safely, region cards no longer lock weekly rotation, bot/demo runs no longer overwrite saved progress, and portal builds hide cross-game links.
 - **Accessibility & polish:** unified high-contrast, vibration and reduced-motion sync with the accessibility panel, close (`✕`) buttons and keyboard focus trapping across all dialogs, larger touch targets, and smoother rendering when tabs are hidden.
 - **My Ledger & Seed Integrity:** My Ledger now shows Easy, Normal, and Hard endless progress together, and Seed Integrity runs incrementally without freezing the UI.
