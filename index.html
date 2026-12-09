@@ -116,6 +116,7 @@ html[data-arena-contrast] body.high-contrast{filter:none}
 .stars{display:flex;gap:2px}
 .stars svg{width:18px;height:18px}
 @media (max-width:400px){#hud{padding:8px 10px 4px;gap:6px}.brand b{font-size:20px}.stats{gap:6px}.stat{min-width:34px}.stat.timer{min-width:44px}.stat b{font-size:19px}}
+body.calm-ui #statPar,body.calm-ui #vStars{display:none}
 #quake{grid-area:quake;display:flex;align-items:center;justify-content:center;gap:8px;min-height:30px;padding:2px 16px;font-size:15px;color:#ffd9cf}
 #quake .dot{width:10px;height:10px;flex:none;border-radius:50%;background:var(--quake);box-shadow:0 0 0 0 rgba(224,85,58,.6);animation:pulse 1.4s infinite}
 #quake.calm{color:var(--ink2)}#quake.calm .dot{background:#6f8f6a;animation:none}
@@ -1128,7 +1129,7 @@ html.no-assets #mTitle{padding-right:48px!important}
     </div>
     <div class="stats">
       <div class="stat"><span id="lMoves">Moves</span><b id="vMoves">0</b></div>
-      <div class="stat"><span id="lPar">Par</span><b id="vPar">–</b></div>
+      <div class="stat" id="statPar"><span id="lPar">Par</span><b id="vPar">–</b></div>
       <div class="stat timer" id="statTimer" aria-label="Speedrun timer">
         <span id="lTimer">Time</span><b id="vTimer">0.0s</b>
         <span class="par-tag" id="tParTag" title="Par Time">
@@ -1216,6 +1217,7 @@ html.no-assets #mTitle{padding-right:48px!important}
     <button class="btn alt" id="bLedger"></button>
     <button class="btn alt" id="bNews"></button>
     <button class="btn alt" id="bContrast" aria-pressed="false"></button>
+    <button class="btn alt" id="bCalm" aria-pressed="false"></button>
     <button class="btn alt" id="bA11y"></button>
     <div class="mini"><button id="mSound"></button><button id="mHaptic" aria-pressed="false"></button></div>
     <div class="mini"><button id="mLang"></button><button id="mReach"></button></div>
@@ -1308,6 +1310,7 @@ html.no-assets #mTitle{padding-right:48px!important}
     <a class="btn alt" id="rAnother" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center"></a>
     <p class="note cp-teaser" id="rCardTeaser" style="margin:6px 0 0;display:none"></p>
     <p class="note" id="rNote"></p>
+    <p class="note" id="rCountdown" role="timer" style="display:none;font-variant-numeric:tabular-nums"></p>
   </div>
 </div>
 <div class="ov" id="cardPick" role="dialog" aria-modal="true" aria-labelledby="cpTitle">
@@ -2290,7 +2293,7 @@ const STR = {
     menu: 'Menu', sound: 'Sound', haptic: 'Haptic', on: 'on', off: 'off', level: 'Level {n}', dailyTag: 'Daily · {d}',
     quakeNext: 'Next quake: row {r} {a}', quakeActive: 'Earthquake!', calm: 'The ground is calm', loading: 'Drawing the map…', solvedT: 'Connected!',
     resLine: '{m} moves · par {p}', share: 'Share result', shareSaved: 'Result card saved (PNG)', saveCard: 'Save card', cardCopied: 'Card image copied to clipboard', cardSaved: 'Card saved to device', next: 'Next level', toEndless: 'Play endless', back: 'Menu',
-    copied: 'Copied to clipboard', tomorrow: 'A new map tomorrow.', endlessNote: 'Level {n} done.', movesWord: 'moves',
+    copied: 'Copied to clipboard', tomorrow: 'A new map tomorrow.', nextMap: 'New map in {t}', calmMode: 'Relaxed mode', calmSub: 'Hide stars and par on screen', resLineCalm: '{m} moves',endlessNote: 'Level {n} done.', movesWord: 'moves',
     marathon: 'Endless Marathon', marathonTag: 'Marathon · {d} · Stage {s}', marathonStageDone: 'Stage {s} cleared in today’s marathon!', nextStage: 'Next stage',
     gotIt: 'Got it', solvedOn: 'Solved', playTag: 'same map for everyone', board: 'Puzzle board',
     streak: '{n} day streak',
@@ -2359,7 +2362,7 @@ const STR = {
     menu: 'Menü', sound: 'Ses', haptic: 'Titreşim', on: 'açık', off: 'kapalı', level: 'Bölüm {n}', dailyTag: 'Günlük · {d}',
     quakeNext: 'Sıradaki deprem: {r}. satır {a}', quakeActive: 'Deprem!', calm: 'Yer sakin', loading: 'Harita çiziliyor…', solvedT: 'Bağlandı!',
     resLine: '{m} hamle · hedef {p}', share: 'Paylaş', shareSaved: 'Sonuç kartı kaydedildi (PNG)', saveCard: 'Kartı kaydet', cardCopied: 'Kart panoya kopyalandı', cardSaved: 'Kart cihaza kaydedildi', next: 'Sonraki bölüm', toEndless: 'Sonsuz moda geç', back: 'Menü',
-    copied: 'Panoya kopyalandı', tomorrow: 'Yarın yeni bir harita.', endlessNote: '{n}. bölüm tamam.', movesWord: 'hamle',
+    copied: 'Panoya kopyalandı', tomorrow: 'Yarın yeni bir harita.', nextMap: 'Yeni harita: {t}', calmMode: 'Rahat mod', calmSub: 'Yıldız ve hedefi ekranda gizle', resLineCalm: '{m} hamle',endlessNote: '{n}. bölüm tamam.', movesWord: 'hamle',
     marathon: 'Sonsuz Maraton', marathonTag: 'Maraton · {d} · {s}. Aşama', marathonStageDone: 'Günün maratonunda {s}. aşama tamamlandı!', nextStage: 'Sonraki aşama',
     gotIt: 'Anladım', solvedOn: 'Çözüldü', playTag: 'herkes için aynı harita', board: 'Bulmaca tahtası',
     streak: '{n} gün seri',
@@ -2734,6 +2737,44 @@ const sfx = {
     tone(t0 + 0.20, 1760.00, 0.45, 'triangle', 0.08);
   },
 };
+
+// ---------------------------------------------------------------- relaxed mode (display only; scoring/records unchanged) + daily countdown
+let calmUi = !!store.get('calm', false);
+function applyCalm() { document.body.classList.toggle('calm-ui', calmUi); }
+applyCalm();
+function toggleCalm() {
+  calmUi = !calmUi;
+  store.set('calm', calmUi);
+  applyCalm();
+  fillMenu();
+  if (G.pz) updateHud();
+  toast(t('calmMode') + ': ' + (calmUi ? t('on') : t('off')));
+}
+// Daily puzzle number: days since 2026-01-01 (local calendar date of the seed); null for non-date seeds.
+function dailyNo(seed) {
+  const x = String(seed);
+  if (!/^\d{8}$/.test(x)) return null;
+  const n = Math.round((Date.UTC(+x.slice(0, 4), +x.slice(4, 6) - 1, +x.slice(6)) - Date.UTC(2026, 0, 1)) / 864e5) + 1;
+  return n >= 1 ? n : null;
+}
+let cdTimer = 0;
+function tickCountdown() {
+  const el = $('rCountdown');
+  if (!el) return;
+  if (!$('result').classList.contains('on') || G.mode !== 'daily' || String(G.seed) !== todaySeed()) {
+    clearInterval(cdTimer); cdTimer = 0; el.style.display = 'none'; return;
+  }
+  const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const s = Math.max(0, Math.ceil((next - now) / 1000)), p = (v) => String(v).padStart(2, '0');
+  el.textContent = t('nextMap', { t: p(Math.floor(s / 3600)) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60) });
+  el.style.display = '';
+}
+function startCountdown() {
+  clearInterval(cdTimer); cdTimer = 0;
+  if (BOT) { const el = $('rCountdown'); if (el) el.style.display = 'none'; return; }
+  tickCountdown();
+  if ($('rCountdown').style.display !== 'none') cdTimer = setInterval(tickCountdown, 1000);
+}
 
 // ---------------------------------------------------------------- haptics (Vibration API)
 // Accessible tactile feedback: respects prefers-reduced-motion, bot autoplay, and user toggle
@@ -5158,6 +5199,16 @@ function frame(now) {
     }
     if (vg.need & NEED_RIVER) drawBadge(X + cs * 0.2, Y + cs * 0.2, r, true, (disp.st.rr >> vg.cell) & 1, pulse);
     if (vg.need & NEED_ROAD) drawBadge(X + cs * 0.8, Y + cs * 0.2, r, false, (disp.st.rd >> vg.cell) & 1, pulse);
+    if (ok) {   // colour-independent "all needs met" mark: small check on the village's lower edge
+      const kx = X + cs * 0.5, ky = Y + cs * 0.86, kr = cs * 0.1;
+      ctx.save();
+      ctx.beginPath(); ctx.arc(kx, ky, kr, 0, 7);
+      ctx.fillStyle = highContrast ? '#041e2f' : currentTheme === 'kagit' ? '#2f7d4f' : '#2e8b57'; ctx.fill();
+      ctx.lineWidth = 1.5; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+      ctx.lineWidth = Math.max(1.6, kr * 0.28); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(kx - kr * 0.5, ky + kr * 0.02); ctx.lineTo(kx - kr * 0.12, ky + kr * 0.4); ctx.lineTo(kx + kr * 0.52, ky - kr * 0.38); ctx.stroke();
+      ctx.restore();
+    }
   });
   // gutter arrows (tap targets) and the quake marker
   const isQuakeLine = (l) => l < N && nqRows.some((o) => o.row === l);
@@ -5760,6 +5811,8 @@ function fillMenu() {
   $('bVerify').innerHTML = `${t('integrity')}<small>${t('freezeSub')}</small>`;
   $('bContrast').innerHTML = `${t('contrast')}: <b>${highContrast ? t('on') : t('off')}</b><small>${t('contrastSub')}</small>`;
   $('bContrast').setAttribute('aria-pressed', String(highContrast));
+  $('bCalm').innerHTML = `${t('calmMode')}: <b>${calmUi ? t('on') : t('off')}</b><small>${t('calmSub')}</small>`;
+  $('bCalm').setAttribute('aria-pressed', String(calmUi));
   $('bA11y').innerHTML = `${t('a11y')}<small>${t('a11ySub')}</small>`;
   $('mLang').textContent = lang === 'tr' ? 'English' : 'Türkçe';
   $('mReach').textContent = t('reach') + ': ' + t(reach === 'left' ? 'reachLeft' : 'reachRight');
@@ -6088,7 +6141,8 @@ function updateVerifyUi(rep) {
 function shareText() {
   if (G.mode === 'marathon') return `Fay Hattı ${t('marathon')} ${seedLabel(G.marathonDate)} #${G.marathonStage} ${'⭐'.repeat(G.stars)} ${G.moves} ${t('movesWord')}` + (G.hintUsed && G.mode !== 'daily' ? ' 💡' : '');
   const tStr = (isSpeedrunActive() && G.finalTime != null) ? ` · ${G.finalTime.toFixed(1)}s` : '';
-  return `Fay Hattı ${G.mode === 'daily' ? seedLabel(G.seed) : (G.tier !== 'normal' ? t('tier_' + G.tier) + ' ' : '') + '#' + G.level} ${'⭐'.repeat(G.stars)} ${G.moves} ${t('movesWord')}` + (G.hintUsed && G.mode !== 'daily' ? ' 💡' : '') + tStr;
+  const dn = G.mode === 'daily' ? dailyNo(G.seed) : null;
+  return `Fay Hattı ${G.mode === 'daily' ? seedLabel(G.seed) + (dn ? ' #' + dn : '') :(G.tier !== 'normal' ? t('tier_' + G.tier) + ' ' : '') + '#' + G.level} ${'⭐'.repeat(G.stars)} ${G.moves} ${t('movesWord')}` + (G.hintUsed && G.mode !== 'daily' ? ' 💡' : '') + tStr;
 }
 function shareUrl() {
   if (G.mode === 'marathon') return CANON + '?marathon=' + G.marathonDate;
@@ -6480,7 +6534,7 @@ function showResult() {
   if (!G.won) return;
   closeAll(false);
   $('rTitle').textContent = t('solvedT');
-  $('rStars').innerHTML = [0, 1, 2].map((i) => starSvg(i < G.stars, 46)).join('') + (NOASSETS ? '' : '<img class="face3d l" src="assets/3d/cob-yuz.webp" alt=""><img class="face3d r" src="assets/3d/har-yuz.webp" alt="">');
+  $('rStars').innerHTML = (calmUi ? '' : [0, 1, 2].map((i) => starSvg(i < G.stars, 46)).join('')) +(NOASSETS ? '' : '<img class="face3d l" src="assets/3d/cob-yuz.webp" alt=""><img class="face3d r" src="assets/3d/har-yuz.webp" alt="">');
   const mb = $('rMilestone');
   if (mb) {
     if (G.newMilestone) {
@@ -6492,7 +6546,7 @@ function showResult() {
       mb.innerHTML = '';
     }
   }
-  $('rLine').textContent = t('resLine', { m: G.moves, p: G.pz.par }) + (G.hintUsed && G.mode !== 'daily' ? ' · ' + t('hintUsedTag') : '');
+  $('rLine').textContent = (calmUi ? t('resLineCalm', { m: G.moves }) : t('resLine', { m: G.moves, p: G.pz.par })) +(G.hintUsed && G.mode !== 'daily' ? ' · ' + t('hintUsedTag') : '');
   updateStreakHud();
   if (streakIncreased) { triggerStreakPop(); streakIncreased = false; }
   const rRec = $('rRecord');
@@ -6503,12 +6557,12 @@ function showResult() {
       if (rc.isNew) h += `<span class="pill best${pop}">${t('recNew')}</span>`;
       else if (rc.tie) h += `<span class="pill">${t('recTie')}</span>`;
       if (rc.pb != null) h += `<span>${t('recBest', { m: rc.pb })}</span>`;
-      if (rc.combo >= 2) h += `<span class="pill best${pop}">${t('parCombo', { n: rc.combo })}</span>`;
-      if (rc.combo >= 2 && rc.comboBest > rc.combo) h += `<span style="font-size:12px;opacity:.8">${t('parComboBest', { n: rc.comboBest })}</span>`;
+      if (rc.combo >= 2 && !calmUi) h +=`<span class="pill best${pop}">${t('parCombo', { n: rc.combo })}</span>`;
+      if (rc.combo >= 2 && rc.comboBest > rc.combo && !calmUi) h +=`<span style="font-size:12px;opacity:.8">${t('parComboBest', { n: rc.comboBest })}</span>`;
     }
     rRec.innerHTML = h;
     rRec.style.display = h ? 'flex' : 'none';
-    if (rc && (rc.isNew || rc.combo >= 2)) sfx.record(rc.combo);
+    if (rc && (rc.isNew || (rc.combo >= 2 && !calmUi))) sfx.record(rc.combo);
   }
   const rSp = $('rSpeedrun');
   if (rSp) {
@@ -6551,6 +6605,7 @@ function showResult() {
   $('rNote').textContent = G.mode === 'marathon' ? t('marathonStageDone', { s: G.marathonStage }) : G.mode === 'daily' ? t('tomorrow') : t('endlessNote', { n: G.level });
   updateCardTeaser();
   $('result').classList.add('on');
+  startCountdown();
   if (window.Arena && Arena.complete) Arena.complete({ mount: $('result').querySelector('.panel') });   // arena-kit v1.1: fay-hatti/complete + one-tap 👍/👎 (nothing on ?auto)
   if (!BOT && !COARSE) setTimeout(() => $('bShare').focus(), 30);
 }
@@ -6630,6 +6685,7 @@ function toggleLang() { sfx.click(); lang = lang === 'tr' ? 'en' : 'tr'; store.s
 $('bUndo').onclick = undo; $('bRestart').onclick = restart; $('bHint').onclick = () => { if (G.mode === 'daily') return; triggerHint(); }; $('bMenu').onclick = () => { sfx.click(); openMenu(); };
 $('bSound').onclick = toggleMute; $('mSound').onclick = toggleMute; $('mHaptic').onclick = toggleHaptic; $('bLang').onclick = toggleLang; $('mLang').onclick = toggleLang;
 $('bContrast').onclick = () => { toggleContrast(); sfx.click(); };
+$('bCalm').onclick = () => { toggleCalm(); sfx.click(); };
 $('bA11y').onclick = () => { sfx.click(); if (window.Arena) { Arena.lang(lang); Arena.openSettings(); } };
 $('mReach').onclick = () => { sfx.click(); setReach(reach === 'right' ? 'left' : 'right'); };
 $('bVillSave').onclick = () => { sfx.click(); const l = setCustomVillagers($('villNames').value); $('villNames').value = l.join(', '); toast(l.length ? t('villSaved') : t('villCleared')); };
